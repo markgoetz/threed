@@ -6,9 +6,13 @@
     <title>threed</title>
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #111; }
+      #scene { display: block; }
+      #seed { position: fixed; top: 8px; left: 8px; color: #ccc; font: 12px monospace; }
     </style>
   </head>
   <body>
+    <canvas id="scene"></canvas>
+    <div id="seed"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

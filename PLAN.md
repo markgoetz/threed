@@ -3,7 +3,7 @@
 Thin vertical slice first, then deepen era by era. Design decisions are in [GLOSSARY.md](GLOSSARY.md) and [docs/adr/](docs/adr/).
 
 1. **Scaffold**: TypeScript + Vite + ThreeJS + Vitest. Core (`src/core`) is DOM-free; rendering lives separately. Add ESLint (including a 300-line `max-lines` cap and a one-export-per-file rule) and `tsc --noEmit`, wired to `yarn lint` and `yarn typecheck`.
-2. **Seeded RNG and noise**: self-contained PRNG, seed read from and written to the URL hash.
+2. **Seeded RNG and noise**: self-contained PRNG, seed read from and written to the URL query string (`?seed=`).
 3. **Terrain**: 256×256 heightmap, water, mountains, terrain types, forestation. Render as a single low-poly mesh. Fly camera.
 4. **Snapshot data model**: per-Cell terrain, land cover, Structure (kind + material), road flag; per-settlement population. Timeline of 80 Snapshots (5-year steps, 400 years).
 5. **First pipeline stage**: first arrival, residences, agriculture. Instanced meshes per Structure kind. Timeline slider with hard cuts.
@@ -11,3 +11,4 @@ Thin vertical slice first, then deepen era by era. Design decisions are in [GLOS
 7. **Walk camera**: terrain-following first person, fly toggle, no collision.
 8. **Remaining stages**, one Era each: commerce, trade (trading posts, ports), civic improvement (sanitation, parks), material evolution (rebuilds). Era markers in the timeline UI.
 9. **Tests and tuning**: invariant tests per stage for fixed seeds; measure generation time and add a Web Worker only if over ~2 s.
+10. **CSS library** (later): adopt a CSS library for the UI chrome (seed label, timeline, mode toggles) instead of hand-written styles in `index.html`.

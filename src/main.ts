@@ -1,8 +1,21 @@
 import * as THREE from 'three';
+import { resolveSeed } from './core/resolveSeed';
+import { randomSeed } from './randomSeed';
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+const { seed, generated } = resolveSeed(location.search, randomSeed);
+if (generated) {
+  const url = new URL(location.href);
+  url.searchParams.set('seed', seed);
+  history.replaceState(null, '', url);
+}
+
+const seedLabel = document.querySelector('#seed');
+if (seedLabel) seedLabel.textContent = `seed: ${seed}`;
+
+const canvas = document.querySelector<HTMLCanvasElement>('#scene');
+if (!canvas) throw new Error('index.html is missing the #scene canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
-document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
