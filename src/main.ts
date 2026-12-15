@@ -2,8 +2,12 @@ import * as THREE from 'three';
 import { resolveSeed } from './core/resolveSeed';
 import { randomSeed } from './randomSeed';
 
-const { seed, generated } = resolveSeed(location.hash, randomSeed);
-if (generated) history.replaceState(null, '', `#seed=${encodeURIComponent(seed)}`);
+const { seed, generated } = resolveSeed(location.search, randomSeed);
+if (generated) {
+  const url = new URL(location.href);
+  url.searchParams.set('seed', seed);
+  history.replaceState(null, '', url);
+}
 
 const seedLabel = document.createElement('div');
 seedLabel.textContent = `seed: ${seed}`;
