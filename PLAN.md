@@ -11,3 +11,4 @@ Thin vertical slice first, then deepen era by era. Design decisions are in [GLOS
 7. **Walk camera**: terrain-following first person, fly toggle, no collision.
 8. **Remaining stages**, one Era each: commerce, trade (trading posts, ports), civic improvement (sanitation, parks), material evolution (rebuilds). Era markers in the timeline UI.
 9. **Tests and tuning**: invariant tests per stage for fixed seeds; measure generation time and add a Web Worker only if over ~2 s.
+10. **CSS library** (later): adopt a CSS library for the UI chrome (seed label, timeline, mode toggles) instead of hand-written styles in `index.html`.

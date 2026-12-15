@@ -9,14 +9,13 @@ if (generated) {
   history.replaceState(null, '', url);
 }
 
-const seedLabel = document.createElement('div');
-seedLabel.textContent = `seed: ${seed}`;
-seedLabel.style.cssText = 'position:fixed;top:8px;left:8px;color:#ccc;font:12px monospace';
-document.body.appendChild(seedLabel);
+const seedLabel = document.querySelector('#seed');
+if (seedLabel) seedLabel.textContent = `seed: ${seed}`;
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+const canvas = document.querySelector<HTMLCanvasElement>('#scene');
+if (!canvas) throw new Error('index.html is missing the #scene canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
-document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);

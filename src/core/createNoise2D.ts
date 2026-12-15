@@ -10,6 +10,11 @@ const GRADIENTS = new Float64Array([
 const fade = (t: number): number => t * t * t * (t * (t * 6 - 15) + 10);
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 
+const dot = (hash: number, x: number, y: number): number => {
+  const g = (hash & 7) * 2;
+  return (GRADIENTS[g] ?? 0) * x + (GRADIENTS[g + 1] ?? 0) * y;
+};
+
 /** Seeded gradient (Perlin) noise. The same Rng sequence gives the same field. */
 export function createNoise2D(rng: Rng): Noise2D {
   const shuffled = Uint8Array.from({ length: 256 }, (_, i) => i);
@@ -22,11 +27,6 @@ export function createNoise2D(rng: Rng): Noise2D {
   // Doubled so lattice lookups at index 256 need no wrapping.
   const perm = Uint8Array.from({ length: 512 }, (_, i) => shuffled[i & 255] ?? 0);
   const p = (i: number): number => perm[i] ?? 0;
-
-  const dot = (hash: number, x: number, y: number): number => {
-    const g = (hash & 7) * 2;
-    return (GRADIENTS[g] ?? 0) * x + (GRADIENTS[g + 1] ?? 0) * y;
-  };
 
   return (x, y) => {
     const xi = Math.floor(x);
