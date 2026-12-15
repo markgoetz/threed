@@ -1,0 +1,29 @@
+# threed
+
+A procedurally generated fictional city whose history can be browsed through time, in 3D or as ASCII.
+
+## Language
+
+**Cell**:
+One square of the world grid. It holds terrain, and later whatever has been built on it.
+_Avoid_: Tile, block
+
+**Snapshot**:
+The complete state of the world at one fixed point in time, stored during generation so it can be viewed later.
+_Avoid_: Frame, save, keyframe
+
+**Timeline**:
+The ordered sequence of Snapshots the user scrubs through.
+_Avoid_: History, playback
+
+**Structure**:
+A single building or facility occupying one Cell (house, farm, market, trading post, port, well, sewer, park). Roads are a Cell attribute, not a Structure.
+_Avoid_: Building (too narrow: parks and wells are not buildings)
+
+**Era**:
+A named span of the Timeline (e.g. Settlement, Commerce, Trade, Civic Improvement, Industrial) that sets which building materials and structures are available.
+_Avoid_: Period, age, stage
+
+**Generation**:
+The seeded, scripted procedure that produces the whole Timeline up front when the application loads.
+_Avoid_: Simulation (it is not a live simulation)
