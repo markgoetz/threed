@@ -1,7 +1,7 @@
-import { createFbm2D } from './createFbm2D';
-import { createNoise2D } from './createNoise2D';
-import { createRng } from './createRng';
-import { hashSeed } from './hashSeed';
+import { createFbm2D } from '../random/createFbm2D';
+import { createNoise2D } from '../random/createNoise2D';
+import { createRng } from '../random/createRng';
+import { hashSeed } from '../random/hashSeed';
 import { quantile } from './quantile';
 
 /** A percentile, not a fixed level, so every seed gets a sea. */

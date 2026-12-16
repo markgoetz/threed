@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { cellCorners } from '../core/cellCorners';
-import type { Terrain } from '../core/Terrain';
-import { TERRAIN_TYPE } from '../core/TERRAIN_TYPE';
+import { cellCorners } from '../core/terrain/cellCorners';
+import type { Terrain } from '../core/terrain/Terrain';
+import { TERRAIN_TYPE } from '../core/terrain/TERRAIN_TYPE';
 
 const COLORS: Record<number, THREE.Color> = {
   [TERRAIN_TYPE.water]: new THREE.Color(0x2f6690),

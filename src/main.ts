@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { generateTerrain } from './core/generateTerrain';
-import { resolveSeed } from './core/resolveSeed';
+import { generateTerrain } from './core/terrain/generateTerrain';
+import { resolveSeed } from './core/random/resolveSeed';
 import { randomSeed } from './randomSeed';
 import { createFlyCamera } from './render/createFlyCamera';
 import { createTerrainMesh } from './render/createTerrainMesh';
