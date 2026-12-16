@@ -1,6 +1,6 @@
 # Scripted generation with fixed Snapshots
 
-The city's history is produced by a seeded, scripted pipeline that runs once at load and stores a complete Snapshot every 5 years (400 years, 80 Snapshots). We chose this over a live forward simulation or an event log replayed on scrub, so that scrubbing the Timeline is an instant lookup and the 3D and ASCII views read identical data. The README's word "simulate" should be read in this sense.
+The city's history is produced by a seeded, scripted pipeline that runs once at load and stores a complete Snapshot every 5 years (years 0 to 400, 81 Snapshots). We chose this over a live forward simulation or an event log replayed on scrub, so that scrubbing the Timeline is an instant lookup and the 3D and ASCII views read identical data. The README's word "simulate" should be read in this sense.
 
 ## Considered Options
 
