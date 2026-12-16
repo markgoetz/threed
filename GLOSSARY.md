@@ -8,6 +8,16 @@ A procedurally generated fictional city whose history can be browsed through tim
 One square of the world grid. It holds terrain, and later whatever has been built on it.
 _Avoid_: Tile, block
 
+**Terrain**:
+The natural shape of the world (heights, sea, rivers), fixed for the whole Timeline.
+
+**Terrain type**:
+What kind of ground a Cell is: water (the sea), river, shore, plain, hill or mountain.
+_Avoid_: Biome
+
+**Land cover**:
+What grows on or has been cleared from a Cell, such as forest. Unlike Terrain, it can change between Snapshots.
+
 **Snapshot**:
 The complete state of the world at one fixed point in time, stored during generation so it can be viewed later.
 _Avoid_: Frame, save, keyframe
