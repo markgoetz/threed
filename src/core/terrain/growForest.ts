@@ -2,8 +2,8 @@ import { createFbm2D } from '../random/createFbm2D';
 import { createNoise2D } from '../random/createNoise2D';
 import { createRng } from '../random/createRng';
 import { hashSeed } from '../random/hashSeed';
-import { TERRAIN_TYPE } from '../terrain/TERRAIN_TYPE';
-import { LAND_COVER } from './LAND_COVER';
+import { LAND_COVER } from '../timeline/LAND_COVER';
+import { TERRAIN_TYPE } from './TERRAIN_TYPE';
 
 /** Noise above this is wooded; raise it for sparser forest. */
 const WOODED_ABOVE = 0.08;

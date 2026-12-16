@@ -1,6 +1,6 @@
 import { generateTerrain } from '../terrain/generateTerrain';
+import { growForest } from '../terrain/growForest';
 import { copySnapshot } from './copySnapshot';
-import { growForest } from './growForest';
 import { SNAPSHOT_COUNT } from './SNAPSHOT_COUNT';
 import type { Snapshot } from './Snapshot';
 import type { Timeline } from './Timeline';
