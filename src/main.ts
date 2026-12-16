@@ -1,6 +1,9 @@
 import * as THREE from 'three';
-import { resolveSeed } from './core/resolveSeed';
+import { generateTerrain } from './core/terrain/generateTerrain';
+import { resolveSeed } from './core/random/resolveSeed';
 import { randomSeed } from './randomSeed';
+import { createFlyCamera } from './render/createFlyCamera';
+import { createTerrainMesh } from './render/createTerrainMesh';
 
 const { seed, generated } = resolveSeed(location.search, randomSeed);
 if (generated) {
@@ -18,16 +21,17 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(3, 3, 3);
+scene.background = new THREE.Color(0x9fc4e0);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 2000);
+camera.position.set(0, 160, 200);
 camera.lookAt(0, 0, 0);
+const fly = createFlyCamera(camera, canvas);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 2));
-const cube = new THREE.Mesh(
-  new THREE.BoxGeometry(),
-  new THREE.MeshStandardMaterial({ color: 0x88aa66, flatShading: true }),
-);
-scene.add(cube);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5));
+const sun = new THREE.DirectionalLight(0xfff2dd, 1.5);
+sun.position.set(1, 1, 0.5);
+scene.add(sun);
+scene.add(createTerrainMesh(generateTerrain(seed)));
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -35,7 +39,10 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
+const clock = new THREE.Timer();
 renderer.setAnimationLoop(() => {
-  cube.rotation.y += 0.01;
+  clock.update();
+  // Capped so a backgrounded tab does not leap the camera on return.
+  fly(Math.min(clock.getDelta(), 0.1));
   renderer.render(scene, camera);
 });
