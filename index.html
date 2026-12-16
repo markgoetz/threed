@@ -7,12 +7,15 @@
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #111; }
       #scene { display: block; }
-      #seed { position: fixed; top: 8px; left: 8px; color: #ccc; font: 12px monospace; }
+      #seed, #help { position: fixed; left: 8px; color: #fff; font: 12px monospace; text-shadow: 0 0 3px #000; }
+      #seed { top: 8px; }
+      #help { bottom: 8px; }
     </style>
   </head>
   <body>
     <canvas id="scene"></canvas>
     <div id="seed"></div>
+    <div id="help">click to look · WASD move · space/C up and down · shift faster · esc release</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
