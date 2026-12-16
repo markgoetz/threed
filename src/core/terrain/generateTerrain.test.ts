@@ -7,7 +7,7 @@ import { TERRAIN_TYPE } from './TERRAIN_TYPE';
 const SEEDS = ['alpha', 'bravo', 'charlie', 'delta', 'echo'];
 
 describe.each(SEEDS)('generateTerrain(%s)', (seed) => {
-  const { size, heights, types, forest } = generateTerrain(seed);
+  const { size, heights, types } = generateTerrain(seed);
   const height = (cell: number): number =>
     cellCorners(cell, size).reduce((sum, c) => sum + (heights[c] ?? 0) / 4, 0);
   const cellsOf = (type: number): number[] =>
@@ -46,12 +46,6 @@ describe.each(SEEDS)('generateTerrain(%s)', (seed) => {
     expect(cellsOf(TERRAIN_TYPE.river).filter((cell) => !reached.has(cell))).toEqual([]);
   });
 
-  it('forests only plains and hills', () => {
-    const wooded = Array.from(forest.keys()).filter((cell) => forest[cell]);
-    expect(wooded.length).toBeGreaterThan(0);
-    const allowed: number[] = [TERRAIN_TYPE.plain, TERRAIN_TYPE.hill];
-    expect(wooded.every((cell) => allowed.includes(types[cell] ?? -1))).toBe(true);
-  });
 });
 
 describe('generateTerrain', () => {

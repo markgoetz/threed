@@ -26,12 +26,19 @@ _Avoid_: Frame, save, keyframe
 The ordered sequence of Snapshots the user scrubs through.
 _Avoid_: History, playback
 
+**Settlement**:
+A populated place with its own population. Several Settlements can grow together and combine into the City.
+
+**City**:
+What Settlements become once they combine.
+_Avoid_: Town
+
 **Structure**:
-A single building or facility occupying one Cell (house, farm, market, trading post, port, well, sewer, park). Roads are a Cell attribute, not a Structure.
+A single building or facility occupying one Cell (house, farm, market, trading post, port, well, sewer, park, factory). Roads and rails are Cell attributes, not Structures.
 _Avoid_: Building (too narrow: parks and wells are not buildings)
 
 **Era**:
-A named span of the Timeline (e.g. Settlement, Commerce, Trade, Civic Improvement, Industrial) that sets which building materials and structures are available.
+A named span of the Timeline (e.g. Founding, Commerce, Trade, Civic Improvement, Industrial, Post-Industrial) that sets which building materials and structures are available.
 _Avoid_: Period, age, stage
 
 **Generation**:
