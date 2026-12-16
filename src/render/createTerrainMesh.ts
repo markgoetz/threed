@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { cellCorners } from '../core/terrain/cellCorners';
 import type { Terrain } from '../core/terrain/Terrain';
 import { TERRAIN_TYPE } from '../core/terrain/TERRAIN_TYPE';
+import { LAND_COVER } from '../core/timeline/LAND_COVER';
+import type { Snapshot } from '../core/timeline/Snapshot';
 
 const COLORS: Record<number, THREE.Color> = {
   [TERRAIN_TYPE.water]: new THREE.Color(0x2f6690),
@@ -14,7 +16,10 @@ const COLORS: Record<number, THREE.Color> = {
 const FOREST = new THREE.Color(0x3f6b3a);
 
 /** One flat-shaded mesh, one world unit per Cell, centred on the origin. */
-export function createTerrainMesh({ size, heights, types, forest }: Terrain): THREE.Mesh {
+export function createTerrainMesh(
+  { size, heights, types }: Terrain,
+  { landCover }: Snapshot,
+): THREE.Mesh {
   const side = size + 1;
   const surface = heights.slice();
   // The sea is flat, including the corners it shares with land, so the mesh stays watertight.
@@ -27,7 +32,7 @@ export function createTerrainMesh({ size, heights, types, forest }: Terrain): TH
   const colors = new Float32Array(size * size * 18);
   let offset = 0;
   types.forEach((type, cell) => {
-    const color = forest[cell] ? FOREST : COLORS[type];
+    const color = landCover[cell] === LAND_COVER.forest ? FOREST : COLORS[type];
     const [a, b, c, d] = cellCorners(cell, size);
     for (const corner of [a, c, b, b, c, d]) {
       positions[offset] = (corner % side) - size / 2;

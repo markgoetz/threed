@@ -5,6 +5,4 @@ export type Terrain = {
   heights: Float32Array;
   /** A Terrain type code per Cell, row-major, size² long. */
   types: Uint8Array;
-  /** 1 where a Cell starts out forested, row-major, size² long. */
-  forest: Uint8Array;
 };

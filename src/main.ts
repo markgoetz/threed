@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { generateTerrain } from './core/terrain/generateTerrain';
+import { generateTimeline } from './core/timeline/generateTimeline';
 import { resolveSeed } from './core/random/resolveSeed';
 import { randomSeed } from './randomSeed';
 import { createFlyCamera } from './render/createFlyCamera';
@@ -31,7 +31,10 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5));
 const sun = new THREE.DirectionalLight(0xfff2dd, 1.5);
 sun.position.set(1, 1, 0.5);
 scene.add(sun);
-scene.add(createTerrainMesh(generateTerrain(seed)));
+const { terrain, snapshots } = generateTimeline(seed);
+const [first] = snapshots;
+if (!first) throw new Error('the Timeline has no Snapshots');
+scene.add(createTerrainMesh(terrain, first));
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
