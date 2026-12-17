@@ -11,7 +11,7 @@ const COLORS: Record<number, THREE.Color> = {
   [TERRAIN_TYPE.shore]: new THREE.Color(0xd8c690),
   [TERRAIN_TYPE.plain]: new THREE.Color(0x8fb35a),
   [TERRAIN_TYPE.hill]: new THREE.Color(0x8a9150),
-  [TERRAIN_TYPE.mountain]: new THREE.Color(0x8d8780),
+  [TERRAIN_TYPE.mountain]: new THREE.Color(0x6e4833),
 };
 const FOREST = new THREE.Color(0x3f6b3a);
 
