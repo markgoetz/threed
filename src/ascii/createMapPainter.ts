@@ -1,14 +1,18 @@
+import { createPixelMap } from './createPixelMap';
 import { drawGlyphs } from './drawGlyphs';
 import type { GlyphKey } from './GlyphKey';
 import type { Viewport } from './Viewport';
 
 /** Longest side, in device pixels, of a whole map worth keeping in memory. */
 const MAX_CACHED = 4096;
+/** Below this many CSS pixels a Cell, glyphs cannot be read, so Cells are drawn as flat colour. */
+const MIN_GLYPH_CELL = 5;
 
 /**
- * Returns a function that paints the map onto `context`, `width` × `height` CSS pixels. While the
- * whole map is small enough it is drawn once per zoom level and copied, so panning is immediate;
- * zoomed further in, few enough Cells are visible to draw them directly.
+ * Returns a function that paints the map onto `context`, `width` × `height` CSS pixels. Zoomed far
+ * out it scales a flat-colour image, so zooming is immediate. Closer in it draws glyphs: once per
+ * zoom level while the whole map is small enough to keep, so panning is immediate, and beyond that
+ * only the visible Cells.
  */
 export function createMapPainter(
   context: CanvasRenderingContext2D,
@@ -16,6 +20,7 @@ export function createMapPainter(
 ): (grid: GlyphKey[], viewport: Viewport, width: number, height: number) => void {
   const cache = document.createElement('canvas');
   const cacheContext = cache.getContext('2d');
+  let pixels: { grid: GlyphKey[]; image: HTMLCanvasElement } | undefined;
   let drawn: { grid: GlyphKey[]; cell: number; ratio: number } | undefined;
 
   return (grid, viewport, width, height) => {
@@ -23,6 +28,13 @@ export function createMapPainter(
     const ratio = window.devicePixelRatio;
     const side = size * cell;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (cell < MIN_GLYPH_CELL) {
+      if (pixels?.grid !== grid) pixels = { grid, image: createPixelMap(grid, size) };
+      context.clearRect(0, 0, width, height);
+      context.imageSmoothingEnabled = false;
+      context.drawImage(pixels.image, x, y, side, side);
+      return;
+    }
     if (!cacheContext || side * ratio > MAX_CACHED) {
       drawGlyphs(context, grid, size, viewport, width, height);
       return;
