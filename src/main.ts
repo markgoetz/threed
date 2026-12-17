@@ -5,6 +5,7 @@ import { resolveSeed } from './core/random/resolveSeed';
 import { randomSeed } from './randomSeed';
 import { createFlyCamera } from './render/createFlyCamera';
 import { createTerrainMesh } from './render/createTerrainMesh';
+import { createToggle } from './ui/createToggle';
 
 const { seed, generated } = resolveSeed(location.search, randomSeed);
 if (generated) {
@@ -44,13 +45,21 @@ ascii.show(first);
 
 const help = document.querySelector('#help');
 const flyHelp = help?.textContent ?? '';
-window.addEventListener('keydown', (e) => {
-  if (e.code !== 'KeyM' || e.repeat || e.metaKey || e.ctrlKey) return;
-  asciiRoot.hidden = !asciiRoot.hidden;
+const showView = (view: 'ascii' | '3d'): void => {
+  asciiRoot.hidden = view === '3d';
   if (help) help.textContent = asciiRoot.hidden ? flyHelp : 'drag to pan · scroll to zoom · WASD move camera · M 3D';
   if (asciiRoot.hidden) return;
   document.exitPointerLock();
   ascii.resize();
+};
+const viewRoot = document.querySelector<HTMLElement>('#view');
+if (!viewRoot) throw new Error('index.html is missing the #view element');
+const selectView = createToggle(viewRoot, [{ value: '3d', label: '3D' }, { value: 'ascii', label: 'ASCII' }], showView);
+window.addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyM' || e.repeat || e.metaKey || e.ctrlKey) return;
+  const view = asciiRoot.hidden ? 'ascii' : '3d';
+  selectView(view);
+  showView(view);
 });
 const facing = new THREE.Euler();
 
