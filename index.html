@@ -10,12 +10,22 @@
       #seed, #help { position: fixed; left: 8px; color: #fff; font: 12px monospace; text-shadow: 0 0 3px #000; }
       #seed { top: 8px; }
       #help { bottom: 8px; }
+      #seed, #help { z-index: 1; pointer-events: none; }
+      #ascii { position: fixed; inset: 0; overflow: hidden; background: #111; font-family: monospace; }
+      #ascii[hidden] { display: none; }
+      #ascii canvas { width: 100%; height: 100%; cursor: grab; touch-action: none; }
+      #ascii canvas:active { cursor: grabbing; }
+      #ascii .marker { position: absolute; top: 0; left: 0; font-size: 18px; color: #ff3b30; text-shadow: 0 0 3px #fff; pointer-events: none; }
+      #ascii:not([hidden]) ~ #seed, #ascii:not([hidden]) ~ #help { padding: 2px 4px; background: #000c; }
+      #ascii ul { position: absolute; top: 8px; right: 8px; margin: 0; padding: 8px 10px; list-style: none; color: #fff; font-size: 12px; background: #000c; border: 1px solid #555; }
+      #ascii li b { display: inline-block; width: 2ch; }
     </style>
   </head>
   <body>
     <canvas id="scene"></canvas>
+    <div id="ascii" hidden></div>
     <div id="seed"></div>
-    <div id="help">click to look · WASD move · space/C up and down · shift faster · esc release</div>
+    <div id="help">click to look · WASD move · space/C up and down · shift faster · esc release · M map</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
