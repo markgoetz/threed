@@ -24,7 +24,7 @@ export function createMapPainter(
       drawGlyphs(context, grid, size, viewport, width, height);
       return;
     }
-    if (pixels?.grid !== grid) pixels = { grid, image: createPixelMap(grid, size) };
+    if (pixels?.grid !== grid) pixels = { grid, image: createPixelMap(grid, size, MIN_GLYPH_CELL) };
     context.clearRect(0, 0, width, height);
     context.imageSmoothingEnabled = false;
     context.drawImage(pixels.image, x, y, size * cell, size * cell);
