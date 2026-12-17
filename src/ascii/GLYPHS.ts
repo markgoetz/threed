@@ -6,7 +6,7 @@ export const GLYPHS: Record<GlyphKey, Glyph> = {
   water: { char: '~', color: '#3d7fb0', label: 'water' },
   river: { char: '≈', color: '#6cc0f0', label: 'river' },
   shore: { char: ':', color: '#d8c690', label: 'shore' },
-  plain: { char: '.', color: '#e0e47c', label: 'plain', tint: 0.45 },
+  plain: { char: '.', color: '#b8e47c', label: 'plain', tint: 0.45 },
   hill: { char: 'n', color: '#b0a453', label: 'hill' },
   mountain: { char: '!', color: '#b5714a', label: 'mountain' },
   forest: { char: '♣', color: '#4f9447', label: 'forest' },

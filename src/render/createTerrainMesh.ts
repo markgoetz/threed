@@ -9,7 +9,7 @@ const COLORS: Record<number, THREE.Color> = {
   [TERRAIN_TYPE.water]: new THREE.Color(0x2f6690),
   [TERRAIN_TYPE.river]: new THREE.Color(0x4a92c4),
   [TERRAIN_TYPE.shore]: new THREE.Color(0xd8c690),
-  [TERRAIN_TYPE.plain]: new THREE.Color(0x7d824d),
+  [TERRAIN_TYPE.plain]: new THREE.Color(0x92ad6c),
   [TERRAIN_TYPE.hill]: new THREE.Color(0x8a9150),
   [TERRAIN_TYPE.mountain]: new THREE.Color(0x6e4833),
 };
