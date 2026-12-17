@@ -1,0 +1,67 @@
+import { createRng } from '../random/createRng';
+import { hashSeed } from '../random/hashSeed';
+import type { Terrain } from '../terrain/Terrain';
+import { TERRAIN_TYPE } from '../terrain/TERRAIN_TYPE';
+import { LAND_COVER } from '../timeline/LAND_COVER';
+import { MATERIAL } from '../timeline/MATERIAL';
+import type { Snapshot } from '../timeline/Snapshot';
+import { STRUCTURE_KIND } from '../timeline/STRUCTURE_KIND';
+import { findSites } from './findSites';
+import type { Founding } from './Founding';
+import { landAround } from './landAround';
+
+const { plain, shore, hill } = TERRAIN_TYPE;
+/** Snapshot steps between one Settlement's arrival and the next. */
+const STEPS_BETWEEN_ARRIVALS = 8;
+const SETTLERS = 12;
+/** Growth per step while a Settlement is small; it slows to nothing at `FULL_SIZE`. */
+const GROWTH = 0.1;
+const FULL_SIZE = 1200;
+const PEOPLE_PER_HOUSE = 5;
+const PEOPLE_PER_FARM = 8;
+/** Farms form a belt that starts this far out, leaving the middle for houses. */
+const FARMS_FROM = 11;
+
+/** The first arrival of people, and the residences and agriculture that follow. */
+export function createFounding(seed: string, terrain: Terrain): Founding {
+  const rng = createRng(hashSeed(`${seed}:founding`));
+  const settlements = findSites(terrain, rng).map((site) => ({ site }));
+  const plots = settlements.map(({ site }) => ({
+    houses: landAround(terrain, site, { from: 0, to: 30, allowed: [plain, shore, hill] }, rng),
+    farms: landAround(terrain, site, { from: FARMS_FROM, to: 40, allowed: [plain, shore] }, rng),
+    built: { houses: 0, farms: 0 },
+    next: { houses: 0, farms: 0 },
+  }));
+
+  /** Builds until the Settlement has `wanted` of a kind, or has no land left for it. */
+  const build = (state: Snapshot, index: number, use: 'houses' | 'farms', wanted: number): void => {
+    const plot = plots[index];
+    if (!plot) return;
+    while (plot.built[use] < wanted) {
+      const cell = plot[use][plot.next[use]++];
+      if (cell === undefined) return;
+      if (state.structure[cell] !== STRUCTURE_KIND.none) continue;
+      state.structure[cell] = use === 'houses' ? STRUCTURE_KIND.house : STRUCTURE_KIND.farm;
+      state.material[cell] = MATERIAL.wood;
+      state.landCover[cell] = LAND_COVER.open;
+      plot.built[use]++;
+    }
+  };
+
+  const advance = (state: Snapshot, step: number): void => {
+    plots.forEach((plot, i) => {
+      const arrival = 1 + i * STEPS_BETWEEN_ARRIVALS;
+      if (step < arrival) return;
+      const before = state.population[i] ?? 0;
+      const growth = Math.round(before * GROWTH * rng() * 2 * Math.max(0, 1 - before / FULL_SIZE));
+      const wanted = step === arrival ? SETTLERS : before + growth;
+      build(state, i, 'houses', Math.ceil(wanted / PEOPLE_PER_HOUSE));
+      // Nobody is born or arrives without a roof to go under.
+      const population = Math.max(before, Math.min(wanted, plot.built.houses * PEOPLE_PER_HOUSE));
+      state.population[i] = population;
+      build(state, i, 'farms', Math.ceil(population / PEOPLE_PER_FARM));
+    });
+  };
+
+  return { settlements, advance };
+}
