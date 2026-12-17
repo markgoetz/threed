@@ -25,9 +25,9 @@ export function drawGlyphs(
     for (let column = Math.max(0, Math.floor(-x / cell)); column < lastColumn; column++) {
       const key = grid[row * size + column];
       if (!key) continue;
-      const { char, color } = GLYPHS[key];
+      const { char, color, tint = TINT } = GLYPHS[key];
       context.fillStyle = color;
-      context.globalAlpha = TINT;
+      context.globalAlpha = tint;
       // Snapped to whole pixels: translucent neighbours would otherwise leave seams or overlaps.
       const left = Math.round(x + column * cell);
       const top = Math.round(y + row * cell);
