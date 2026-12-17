@@ -8,7 +8,7 @@ export const GLYPHS: Record<GlyphKey, Glyph> = {
   shore: { char: ':', color: '#d8c690', label: 'shore' },
   plain: { char: '.', color: '#e0e47c', label: 'plain', tint: 0.45 },
   hill: { char: 'n', color: '#b0a453', label: 'hill' },
-  mountain: { char: '^', color: '#b9b4ae', label: 'mountain' },
+  mountain: { char: '!', color: '#b5714a', label: 'mountain' },
   forest: { char: '♣', color: '#4f9447', label: 'forest' },
   road: { char: '+', color: '#c89b6d', label: 'road' },
   rail: { char: '#', color: '#e4e4ee', label: 'rail' },
