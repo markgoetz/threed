@@ -6,7 +6,7 @@ import type { Viewport } from './Viewport';
 /** Longest side, in device pixels, of a whole map worth keeping in memory. */
 const MAX_CACHED = 4096;
 /** Below this many CSS pixels a Cell, glyphs cannot be read, so Cells are drawn as flat colour. */
-const MIN_GLYPH_CELL = 5;
+const MIN_GLYPH_CELL = 10;
 
 /**
  * Returns a function that paints the map onto `context`, `width` × `height` CSS pixels. Zoomed far
