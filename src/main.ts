@@ -1,9 +1,11 @@
 import * as THREE from 'three';
+import { createAsciiView } from './ascii/createAsciiView';
 import { generateTimeline } from './core/timeline/generateTimeline';
 import { resolveSeed } from './core/random/resolveSeed';
 import { randomSeed } from './randomSeed';
 import { createFlyCamera } from './render/createFlyCamera';
 import { createTerrainMesh } from './render/createTerrainMesh';
+import { createToggle } from './ui/createToggle';
 
 const { seed, generated } = resolveSeed(location.search, randomSeed);
 if (generated) {
@@ -36,10 +38,36 @@ const [first] = snapshots;
 if (!first) throw new Error('the Timeline has no Snapshots');
 scene.add(createTerrainMesh(terrain, first));
 
+const asciiRoot = document.querySelector<HTMLElement>('#ascii');
+if (!asciiRoot) throw new Error('index.html is missing the #ascii element');
+const ascii = createAsciiView(asciiRoot, terrain);
+ascii.show(first);
+
+const help = document.querySelector('#help');
+const flyHelp = help?.textContent ?? '';
+const showView = (view: 'ascii' | '3d'): void => {
+  asciiRoot.hidden = view === '3d';
+  if (help) help.textContent = asciiRoot.hidden ? flyHelp : 'drag to pan · scroll to zoom · WASD move camera · M 3D';
+  if (asciiRoot.hidden) return;
+  document.exitPointerLock();
+  ascii.resize();
+};
+const viewRoot = document.querySelector<HTMLElement>('#view');
+if (!viewRoot) throw new Error('index.html is missing the #view element');
+const selectView = createToggle(viewRoot, [{ value: '3d', label: '3D' }, { value: 'ascii', label: 'ASCII' }], showView);
+window.addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyM' || e.repeat || e.metaKey || e.ctrlKey) return;
+  const view = asciiRoot.hidden ? 'ascii' : '3d';
+  selectView(view);
+  showView(view);
+});
+const facing = new THREE.Euler();
+
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  ascii.resize();
 });
 
 const clock = new THREE.Timer();
@@ -47,5 +75,12 @@ renderer.setAnimationLoop(() => {
   clock.update();
   // Capped so a backgrounded tab does not leap the camera on return.
   fly(Math.min(clock.getDelta(), 0.1));
-  renderer.render(scene, camera);
+  if (asciiRoot.hidden) {
+    renderer.render(scene, camera);
+    return;
+  }
+  // The mesh is centred on the origin with one unit per Cell, and north is -z.
+  facing.setFromQuaternion(camera.quaternion, 'YXZ');
+  const { x, z } = camera.position;
+  ascii.placeCamera(x + terrain.size / 2, z + terrain.size / 2, -facing.y);
 });
