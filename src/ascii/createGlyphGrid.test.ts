@@ -3,6 +3,7 @@ import type { Terrain } from '../core/terrain/Terrain';
 import { TERRAIN_TYPE } from '../core/terrain/TERRAIN_TYPE';
 import { LAND_COVER } from '../core/timeline/LAND_COVER';
 import type { Snapshot } from '../core/timeline/Snapshot';
+import { createStructureKinds } from '../core/timeline/createStructureKinds';
 import { STRUCTURE_KIND } from '../core/timeline/STRUCTURE_KIND';
 import { createGlyphGrid } from './createGlyphGrid';
 
@@ -16,7 +17,7 @@ terrain.types[0] = TERRAIN_TYPE.water;
 const snapshot: Snapshot = {
   year: 0,
   landCover: new Uint8Array(9),
-  structure: new Uint8Array(9),
+  structure: createStructureKinds(9),
   material: new Uint8Array(9),
   road: new Uint8Array(9),
   rail: new Uint8Array(9),

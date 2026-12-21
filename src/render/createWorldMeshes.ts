@@ -32,14 +32,13 @@ export function createWorldMeshes(terrain: Terrain): {
     }
     group.clear();
     const cellsByKind = new Map<StructureKind, number[]>();
-    snapshot.structure.forEach((value, cell) => {
-      // The typed array holds plain numbers; this is the one place they are known to be kinds.
-      const kind = value as StructureKind;
-      if (!geometries[kind]) return;
+    for (let cell = 0; cell < snapshot.structure.length; cell++) {
+      const kind = snapshot.structure[cell];
+      if (kind === undefined || !geometries[kind]) continue;
       const cells = cellsByKind.get(kind) ?? [];
       cells.push(cell);
       cellsByKind.set(kind, cells);
-    });
+    }
     group.add(createTerrainMesh(terrain, snapshot));
     for (const [kind, cells] of cellsByKind) {
       const geometry = geometries[kind];
