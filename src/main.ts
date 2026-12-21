@@ -36,7 +36,10 @@ const sun = new THREE.DirectionalLight(0xfff2dd, 1.5);
 sun.position.set(1, 1, 0.5);
 scene.add(sun);
 const { terrain, snapshots } = generateTimeline(seed);
-// TEMPORARY: rebuilds the scene for the chosen Snapshot.
+const asciiRoot = document.querySelector<HTMLElement>('#ascii');
+if (!asciiRoot) throw new Error('index.html is missing the #ascii element');
+const ascii = createAsciiView(asciiRoot, terrain);
+// TEMPORARY: redraws both views for the chosen Snapshot.
 const shown = new THREE.Group();
 scene.add(shown);
 createTempTimelineControl(snapshots.length, (step) => {
@@ -47,14 +50,10 @@ createTempTimelineControl(snapshots.length, (step) => {
   });
   shown.clear();
   shown.add(createTerrainMesh(terrain, snapshot), createTempStructureMarkers(terrain, snapshot));
+  ascii.show(snapshot);
   const people = snapshot.population.reduce((sum, n) => sum + n, 0);
   return `step ${step} · year ${snapshot.year} · population ${people}`;
 });
-
-const asciiRoot = document.querySelector<HTMLElement>('#ascii');
-if (!asciiRoot) throw new Error('index.html is missing the #ascii element');
-const ascii = createAsciiView(asciiRoot, terrain);
-ascii.show(first);
 
 const help = document.querySelector('#help');
 const flyHelp = help?.textContent ?? '';
