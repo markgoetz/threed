@@ -21,8 +21,9 @@ export function createTimelineSlider(steps: number, onStep: (step: number) => st
   };
   slider.addEventListener('input', () => {
     show(Number(slider.value));
-    slider.blur(); // keep WASD for the camera
   });
+  // Blurring on `input` would end a drag after its first step, so wait until release.
+  slider.addEventListener('change', () => slider.blur()); // keep WASD for the camera
   window.addEventListener('keydown', (event) => {
     const delta = event.key === ']' ? 1 : event.key === '[' ? -1 : 0;
     if (delta) show(Math.min(steps - 1, Math.max(0, Number(slider.value) + delta)));
