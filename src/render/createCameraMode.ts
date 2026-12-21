@@ -19,16 +19,20 @@ export function createCameraMode(
   const move = createFlyCamera(camera, element);
   const groundAt = createGroundHeight(terrain);
   let mode: Mode = 'fly';
+  const setMode = (next: Mode): void => {
+    mode = next;
+    // Both callers are user gestures, which browsers require for pointer lock. Walking captures
+    // the mouse at once so the player can look around without an extra click.
+    if (next === 'walk') element.requestPointerLock();
+  };
   const select = createToggle<Mode>(
     toggleRoot,
     [{ value: 'fly', label: 'Fly' }, { value: 'walk', label: 'Walk' }],
-    (next) => {
-      mode = next;
-    },
+    setMode,
   );
   window.addEventListener('keydown', (e) => {
     if (e.code !== 'KeyG' || e.repeat || e.metaKey || e.ctrlKey) return;
-    mode = mode === 'fly' ? 'walk' : 'fly';
+    setMode(mode === 'fly' ? 'walk' : 'fly');
     select(mode);
   });
   const half = terrain.size / 2;
