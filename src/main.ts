@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import './ui/tokens.css';
 import './ui/base.css';
+import './ui/hud.css';
 import { createAsciiView } from './ascii/createAsciiView';
 import { generateTimeline } from './core/timeline/generateTimeline';
 import { resolveSeed } from './core/random/resolveSeed';
