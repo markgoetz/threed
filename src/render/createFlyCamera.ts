@@ -3,6 +3,8 @@ import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockCont
 
 /** World units per second. */
 const SPEED = 40;
+/** Roughly a brisk human pace, given an eye height of 1.7 units. */
+const WALK_SPEED = 5;
 const BOOST = 3;
 
 /** Eye height above the ground when walking, in world units (one per Cell). */
@@ -29,7 +31,7 @@ export function createFlyCamera(
 
   return (dt, groundAt) => {
     const boosted = held.has('ShiftLeft') || held.has('ShiftRight');
-    const step = SPEED * (boosted ? BOOST : 1) * dt;
+    const step = (groundAt ? WALK_SPEED : SPEED) * (boosted ? BOOST : 1) * dt;
     controls.moveForward(axis('KeyW', 'KeyS') * step);
     controls.moveRight(axis('KeyD', 'KeyA') * step);
     if (groundAt) {
