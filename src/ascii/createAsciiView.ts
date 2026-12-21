@@ -1,3 +1,4 @@
+import './ascii.css';
 import type { Terrain } from '../core/terrain/Terrain';
 import type { Snapshot } from '../core/timeline/Snapshot';
 import { createGlyphGrid } from './createGlyphGrid';
@@ -26,11 +27,14 @@ export function createAsciiView(
   placeCamera: (column: number, row: number, heading: number) => void;
   resize: () => void;
 } {
+  root.classList.add('ascii');
   const canvas = document.createElement('canvas');
+  canvas.className = 'ascii__canvas';
   const marker = document.createElement('div');
-  marker.className = 'marker';
+  marker.className = 'ascii__marker';
   marker.textContent = '▲';
   const legend = document.createElement('ul');
+  legend.className = 'ascii__legend';
   root.append(canvas, marker, legend);
   const context = canvas.getContext('2d');
   if (!context) throw new Error('the ASCII view needs a 2D canvas');
@@ -49,8 +53,10 @@ export function createAsciiView(
     // A camera outside the window is pinned, faded, to the nearest edge rather than lost.
     const left = Math.min(root.clientWidth - MARGIN, Math.max(MARGIN, x));
     const top = Math.min(root.clientHeight - MARGIN, Math.max(MARGIN, y));
-    marker.style.opacity = left === x && top === y ? '1' : '0.5';
-    marker.style.transform = `translate(${left}px, ${top}px) translate(-50%, -50%) rotate(${camera.heading}rad)`;
+    marker.classList.toggle('ascii__marker--pinned', left !== x || top !== y);
+    marker.style.setProperty('--x', `${left}px`);
+    marker.style.setProperty('--y', `${top}px`);
+    marker.style.setProperty('--heading', `${camera.heading}rad`);
   };
 
   // Many pointer events can arrive per frame, and drawing is slow enough to do only once.

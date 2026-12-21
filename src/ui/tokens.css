@@ -1,0 +1,28 @@
+/* The only place literal colours and sizes live; components reference these (ADR 0002). */
+:root {
+  --canvas-bg: #111;
+  --hud-text: #fff;
+  --hud-bg: #000c;
+  --hud-border: #555;
+  --hud-radius: 6px;
+  --hud-hover: #fff3;
+  --hud-pressed-bg: #fff;
+  --hud-pressed-text: #000;
+  --hud-dim: 0.6;
+  --hud-shadow: 0 0 3px #000;
+  --hud-font-size: 12px;
+  --hud-font: var(--hud-font-size) monospace;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --radius-small: 4px;
+  --toggle-min-width: 64px;
+  --focus: #4da3ff;
+  --marker: #ff3b30;
+  --marker-halo: #fff;
+  --marker-size: 18px;
+  --marker-pinned-opacity: 0.5;
+  --legend-top: 44px;
+}
