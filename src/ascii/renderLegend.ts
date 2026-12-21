@@ -8,8 +8,9 @@ export function renderLegend(list: HTMLElement, keys: GlyphKey[]): void {
     ...glyphs.map(({ char, color, label }) => {
       const item = document.createElement('li');
       const symbol = document.createElement('b');
+      symbol.className = 'ascii__legend-symbol';
       symbol.textContent = char;
-      symbol.style.color = color;
+      symbol.style.setProperty('--swatch', color);
       item.append(symbol, label);
       return item;
     }),

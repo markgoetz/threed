@@ -4,17 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>threed</title>
-    <style>
-      #ascii { position: fixed; inset: 0; overflow: hidden; background: #111; font-family: monospace; }
-      #ascii[hidden] { display: none; }
-      #ascii canvas { width: 100%; height: 100%; cursor: grab; touch-action: none; }
-      #ascii canvas:active { cursor: grabbing; }
-      #ascii .marker { position: absolute; top: 0; left: 0; font-size: 18px; color: #ff3b30; text-shadow: 0 0 3px #fff; pointer-events: none; }
-      #ascii:not([hidden]) ~ #seed, #ascii:not([hidden]) ~ #help { padding: 2px 4px; background: #000c; }
-      #ascii ul { position: absolute; top: 44px; right: 8px; margin: 0; padding: 8px 10px; list-style: none; color: #fff; font-size: 12px; background: #000c; border: 1px solid #555; }
-      #ascii li b { display: inline-block; width: 2ch; }
-      #ascii:not([hidden]) ~ .camera-toggle { display: none; }
-    </style>
   </head>
   <body>
     <canvas id="scene" class="scene"></canvas>

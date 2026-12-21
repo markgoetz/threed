@@ -1,0 +1,68 @@
+.ascii {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  font-family: monospace;
+  background: var(--canvas-bg);
+}
+
+.ascii[hidden] {
+  display: none;
+}
+
+/* Text over a bright map needs a backing; the labels have none over the 3D view. */
+.ascii:not([hidden]) ~ .hud-label {
+  padding: var(--space-1) var(--space-2);
+  background: var(--hud-bg);
+}
+
+/* The camera toggle does nothing here, so it would only cover the map. */
+.ascii:not([hidden]) ~ .camera-toggle {
+  display: none;
+}
+
+.ascii__canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ascii__canvas:active {
+  cursor: grabbing;
+}
+
+/* The script supplies --x, --y and --heading; the placement itself is declared here. */
+.ascii__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: var(--marker-size);
+  color: var(--marker);
+  text-shadow: 0 0 3px var(--marker-halo);
+  pointer-events: none;
+  transform: translate(var(--x, 0), var(--y, 0)) translate(-50%, -50%) rotate(var(--heading, 0));
+}
+
+.ascii__marker--pinned {
+  opacity: var(--marker-pinned-opacity);
+}
+
+.ascii__legend {
+  position: absolute;
+  top: var(--legend-top);
+  right: var(--space-4);
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  color: var(--hud-text);
+  font-size: var(--hud-font-size);
+  list-style: none;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+}
+
+.ascii__legend-symbol {
+  display: inline-block;
+  width: 2ch;
+  color: var(--swatch);
+}
