@@ -20,7 +20,7 @@ const SETTLERS = 12;
 const GROWTH = 0.1;
 const FULL_SIZE = 1200;
 const PEOPLE_PER_HOUSE = 5;
-const PEOPLE_PER_FARM = 8;
+const PEOPLE_PER_FARM = 16;
 /** Farms cluster around a point this far from the site, so the middle stays free for houses. */
 const FARMS_OFFSET = 8;
 
