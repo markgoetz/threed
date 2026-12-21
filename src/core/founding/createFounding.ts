@@ -4,8 +4,8 @@ import type { Terrain } from '../terrain/Terrain';
 import { cellToX } from '../../lib/cellToX';
 import { cellToY } from '../../lib/cellToY';
 import { TERRAIN_TYPE } from '../terrain/TERRAIN_TYPE';
-import { LAND_COVER } from '../timeline/LAND_COVER';
 import { MATERIAL } from '../timeline/MATERIAL';
+import { placeStructure } from '../timeline/placeStructure';
 import type { Snapshot } from '../timeline/Snapshot';
 import { STRUCTURE_KIND } from '../timeline/STRUCTURE_KIND';
 import { findSites } from './findSites';
@@ -51,11 +51,8 @@ export function createFounding(seed: string, terrain: Terrain): Founding {
     while (plot.built[use] < wanted) {
       const cell = plot[use][plot.next[use]++];
       if (cell === undefined) return;
-      if (state.structure[cell] !== STRUCTURE_KIND.none) continue;
-      state.structure[cell] = use === 'houses' ? STRUCTURE_KIND.house : STRUCTURE_KIND.farm;
-      state.material[cell] = MATERIAL.wood;
-      state.landCover[cell] = LAND_COVER.open;
-      plot.built[use]++;
+      const kind = use === 'houses' ? STRUCTURE_KIND.house : STRUCTURE_KIND.farm;
+      if (placeStructure(state, cell, kind, MATERIAL.wood)) plot.built[use]++;
     }
   };
 
