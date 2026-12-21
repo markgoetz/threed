@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>threed</title>
     <style>
-      html, body { margin: 0; height: 100%; overflow: hidden; background: #111; }
-      #scene { display: block; }
       #seed, #help { position: fixed; left: 8px; color: #fff; font: 12px monospace; text-shadow: 0 0 3px #000; }
       #seed { top: 8px; }
       #help { bottom: 8px; }
@@ -32,7 +30,7 @@
     </style>
   </head>
   <body>
-    <canvas id="scene"></canvas>
+    <canvas id="scene" class="scene"></canvas>
     <div id="ascii" hidden></div>
     <div id="view" role="group" aria-label="View"></div>
     <div id="mode" role="group" aria-label="Camera"></div>

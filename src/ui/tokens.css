@@ -1,0 +1,17 @@
+/* The only place literal colours and sizes live; components reference these (ADR 0002). */
+:root {
+  --canvas-bg: #111;
+  --hud-text: #fff;
+  --hud-bg: #000c;
+  --hud-border: #555;
+  --hud-radius: 6px;
+  --hud-hover: #fff3;
+  --hud-pressed-bg: #fff;
+  --hud-pressed-text: #000;
+  --hud-shadow: 0 0 3px #000;
+  --hud-font: 12px monospace;
+  --hud-inset: 8px;
+  --focus: #4da3ff;
+  --marker: #ff3b30;
+  --marker-halo: #fff;
+}
