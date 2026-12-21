@@ -30,6 +30,13 @@ Procedurally generated fictional city, browsable through time. Read [GLOSSARY.md
 - Prefer small deep modules: a narrow interface over substantial behaviour.
 - Comments explain *why*. Names carry *what*.
 
+## CSS
+
+- Plain CSS, one file per component, imported from the TypeScript module that builds the element. Shared custom properties live in `src/ui/tokens.css`; components never hard-code colours or sizes. See [ADR 0002](docs/adr/0002-plain-css-for-ui-chrome.md).
+- Select by class only; IDs are for JavaScript lookups. Name classes by component, `timeline__label`, with no deep descendant chains.
+- TypeScript sets state through classes and custom properties, never `style.<property>`.
+- Keep each CSS file under 300 lines. Stylelint enforces the selector and token rules through `yarn lint`.
+
 ## Decisions
 
 - Record a decision as an ADR only when it is hard to reverse, surprising without context, and a real trade-off.
