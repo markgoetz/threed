@@ -1,5 +1,6 @@
 import type { Rng } from '../random/Rng';
-import { cellToXY } from '../terrain/cellToXY';
+import { cellToX } from '../terrain/cellToX';
+import { cellToY } from '../terrain/cellToY';
 import type { Terrain } from '../terrain/Terrain';
 
 /** How far, in Cells, jitter can reorder two Cells. It ragged-edges what would be a neat disc. */
@@ -12,11 +13,11 @@ export function landAround(
   { from, to, allowed }: { from: number; to: number; allowed: readonly number[] },
   rng: Rng,
 ): number[] {
-  const origin = cellToXY(site, size);
+  const siteX = cellToX(site, size);
+  const siteY = cellToY(site, size);
   const found: { cell: number; order: number }[] = [];
   types.forEach((type, cell) => {
-    const { x, y } = cellToXY(cell, size);
-    const distance = Math.hypot(x - origin.x, y - origin.y);
+    const distance = Math.hypot(cellToX(cell, size) - siteX, cellToY(cell, size) - siteY);
     if (distance < from || distance > to || !allowed.includes(type)) return;
     found.push({ cell, order: distance + rng() * JITTER });
   });

@@ -3,7 +3,8 @@ import { createNoise2D } from '../random/createNoise2D';
 import { createRng } from '../random/createRng';
 import { hashSeed } from '../random/hashSeed';
 import { LAND_COVER } from '../timeline/LAND_COVER';
-import { cellToXY } from './cellToXY';
+import { cellToX } from './cellToX';
+import { cellToY } from './cellToY';
 import { TERRAIN_TYPE } from './TERRAIN_TYPE';
 
 /** Noise above this is wooded; raise it for sparser forest. */
@@ -14,7 +15,8 @@ export function growForest(seed: string, types: Uint8Array, size: number): Uint8
   const woods = createFbm2D(createNoise2D(createRng(hashSeed(`${seed}:forest`))));
   return types.map((type, cell) => {
     if (type !== TERRAIN_TYPE.plain && type !== TERRAIN_TYPE.hill) return LAND_COVER.open;
-    const { x, y } = cellToXY(cell, size);
+    const x = cellToX(cell, size);
+    const y = cellToY(cell, size);
     return woods(x / 30, y / 30) > WOODED_ABOVE ? LAND_COVER.forest : LAND_COVER.open;
   });
 }

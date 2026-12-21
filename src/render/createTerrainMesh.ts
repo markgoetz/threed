@@ -35,9 +35,9 @@ export function createTerrainMesh(
     const color = landCover[cell] === LAND_COVER.forest ? FOREST : COLORS[type];
     const [a, b, c, d] = cellCorners(cell, size);
     for (const corner of [a, c, b, b, c, d]) {
-      positions[offset] = (corner % side) - size / 2;
+      positions[offset] = cellToX(corner, side) - size / 2;
       positions[offset + 1] = surface[corner] ?? 0;
-      positions[offset + 2] = Math.floor(corner / side) - size / 2;
+      positions[offset + 2] = cellToY(corner, side) - size / 2;
       color?.toArray(colors, offset);
       offset += 3;
     }
