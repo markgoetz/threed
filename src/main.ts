@@ -45,7 +45,9 @@ if (!asciiRoot) throw new Error('index.html is missing the #ascii element');
 const ascii = createAsciiView(asciiRoot, terrain);
 const world = createWorldMeshes(terrain);
 scene.add(world.group);
-createTimelineSlider(snapshots.length, (step) => {
+const timelineRoot = document.querySelector<HTMLElement>('#timeline');
+if (!timelineRoot) throw new Error('index.html is missing the #timeline element');
+createTimelineSlider(timelineRoot, snapshots.length, (step) => {
   const snapshot = snapshots[step];
   if (!snapshot) throw new Error(`no Snapshot at step ${step}`);
   world.show(snapshot);

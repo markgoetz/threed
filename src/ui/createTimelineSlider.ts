@@ -1,12 +1,13 @@
 import './timeline.css';
 
 /**
- * A slider over `steps` Snapshots, with [ and ] to step back and forward. `onStep` is called for
+ * A slider in `panel` over `steps` Snapshots, with [ and ] to step back and forward. `onStep` is called for
  * every change and returns the label to show beside the slider; the first call is for step 0.
  */
-export function createTimelineSlider(steps: number, onStep: (step: number) => string): void {
-  const panel = document.createElement('div');
-  panel.className = 'timeline hud-panel hud-top-right';
+export function createTimelineSlider(
+  panel: HTMLElement,
+  steps: number, onStep: (step: number) => string,
+): void {
   const slider = document.createElement('input');
   slider.type = 'range';
   slider.className = 'timeline__slider';
@@ -19,7 +20,6 @@ export function createTimelineSlider(steps: number, onStep: (step: number) => st
   hint.className = 'timeline__hint';
   hint.textContent = '[ ] to step';
   panel.append(slider, label, hint);
-  document.body.append(panel);
 
   const show = (step: number): void => {
     slider.value = String(step);
