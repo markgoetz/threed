@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Terrain } from '../core/terrain/Terrain';
 import type { Snapshot } from '../core/timeline/Snapshot';
 import { STRUCTURE_KIND } from '../core/timeline/STRUCTURE_KIND';
+import type { StructureKind } from '../core/timeline/StructureKind';
 import { createFarmGeometry } from './createFarmGeometry';
 import { createHouseGeometry } from './createHouseGeometry';
 import { createStructureMesh } from './createStructureMesh';
@@ -17,7 +18,7 @@ export function createWorldMeshes(terrain: Terrain): {
 } {
   const group = new THREE.Group();
   // A new Structure kind gets rendered by adding a geometry here; nothing else changes.
-  const geometries: Partial<Record<number, THREE.BufferGeometry>> = {
+  const geometries: Partial<Record<StructureKind, THREE.BufferGeometry>> = {
     [STRUCTURE_KIND.house]: createHouseGeometry(),
     [STRUCTURE_KIND.farm]: createFarmGeometry(),
   };
@@ -30,8 +31,10 @@ export function createWorldMeshes(terrain: Terrain): {
       else if (child instanceof THREE.Mesh) child.geometry.dispose();
     }
     group.clear();
-    const cellsByKind = new Map<number, number[]>();
-    snapshot.structure.forEach((kind, cell) => {
+    const cellsByKind = new Map<StructureKind, number[]>();
+    snapshot.structure.forEach((value, cell) => {
+      // The typed array holds plain numbers; this is the one place they are known to be kinds.
+      const kind = value as StructureKind;
       if (!geometries[kind]) return;
       const cells = cellsByKind.get(kind) ?? [];
       cells.push(cell);
