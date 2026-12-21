@@ -8,6 +8,7 @@
   --hud-hover: #fff3;
   --hud-pressed-bg: #fff;
   --hud-pressed-text: #000;
+  --hud-dim: 0.6;
   --hud-shadow: 0 0 3px #000;
   --hud-font: 12px monospace;
   --space-1: 2px;
