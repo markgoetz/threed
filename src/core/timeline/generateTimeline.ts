@@ -5,6 +5,8 @@ import { copySnapshot } from './copySnapshot';
 import { SNAPSHOT_COUNT } from './SNAPSHOT_COUNT';
 import type { Snapshot } from './Snapshot';
 import { createStructureKinds } from './createStructureKinds';
+import { findEra } from './findEra';
+import type { Stage } from './Stage';
 import type { Timeline } from './Timeline';
 import { YEARS_PER_SNAPSHOT } from './YEARS_PER_SNAPSHOT';
 
@@ -24,8 +26,10 @@ export function generateTimeline(seed: string): Timeline {
     population: new Uint32Array(settlements.length),
     joinedTo: Uint16Array.from(settlements.keys()),
   };
+  // Later Eras append their stages here, in Era order.
+  const stages: Stage[] = [{ era: findEra('Founding'), advance: founding.advance }];
   const snapshots = Array.from({ length: SNAPSHOT_COUNT }, (_, step) => {
-    if (step > 0) founding.advance(state, step);
+    for (const stage of stages) if (step >= stage.era.startStep) stage.advance(state, step);
     return copySnapshot(state, step * YEARS_PER_SNAPSHOT);
   });
   return { terrain, settlements, snapshots };
