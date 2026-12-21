@@ -11,6 +11,7 @@ import { STRUCTURE_KIND } from '../timeline/STRUCTURE_KIND';
 import { findSites } from './findSites';
 import type { Founding } from './Founding';
 import { landAround } from './landAround';
+import { walkableFrom } from './walkableFrom';
 
 const { plain, shore, hill } = TERRAIN_TYPE;
 /** Snapshot steps between one Settlement's arrival and the next. */
@@ -32,11 +33,12 @@ export function createFounding(seed: string, terrain: Terrain): Founding {
     const x = cellToX(site, terrain.size);
     const y = cellToY(site, terrain.size);
     // One side of the Settlement is farmed, rather than a ring all the way round it.
+    const walkable = walkableFrom(terrain, site);
     const angle = rng() * 2 * Math.PI;
     const fields = { x: x + Math.cos(angle) * FARMS_OFFSET, y: y + Math.sin(angle) * FARMS_OFFSET };
     return {
-      houses: landAround(terrain, { x, y }, { from: 0, to: 30, allowed: [plain, shore, hill] }, rng),
-      farms: landAround(terrain, fields, { from: 0, to: 40, allowed: [plain, shore] }, rng),
+      houses: landAround(terrain, { x, y }, { from: 0, to: 30, allowed: [plain, shore, hill] }, rng, walkable),
+      farms: landAround(terrain, fields, { from: 0, to: 40, allowed: [plain, shore] }, rng, walkable),
       built: { houses: 0, farms: 0 },
       next: { houses: 0, farms: 0 },
     };
