@@ -16,8 +16,11 @@ export function createWorldMeshes(terrain: Terrain): {
   show: (snapshot: Snapshot) => void;
 } {
   const group = new THREE.Group();
-  const house = createHouseGeometry();
-  const farm = createFarmGeometry();
+  // A new Structure kind gets rendered by adding a geometry here; nothing else changes.
+  const geometries: Partial<Record<number, THREE.BufferGeometry>> = {
+    [STRUCTURE_KIND.house]: createHouseGeometry(),
+    [STRUCTURE_KIND.farm]: createFarmGeometry(),
+  };
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true });
 
   const show = (snapshot: Snapshot): void => {
@@ -27,17 +30,18 @@ export function createWorldMeshes(terrain: Terrain): {
       else if (child instanceof THREE.Mesh) child.geometry.dispose();
     }
     group.clear();
-    const houses: number[] = [];
-    const farms: number[] = [];
+    const cellsByKind = new Map<number, number[]>();
     snapshot.structure.forEach((kind, cell) => {
-      if (kind === STRUCTURE_KIND.house) houses.push(cell);
-      else if (kind === STRUCTURE_KIND.farm) farms.push(cell);
+      if (!geometries[kind]) return;
+      const cells = cellsByKind.get(kind) ?? [];
+      cells.push(cell);
+      cellsByKind.set(kind, cells);
     });
-    group.add(
-      createTerrainMesh(terrain, snapshot),
-      createStructureMesh(terrain, houses, house, material),
-      createStructureMesh(terrain, farms, farm, material),
-    );
+    group.add(createTerrainMesh(terrain, snapshot));
+    for (const [kind, cells] of cellsByKind) {
+      const geometry = geometries[kind];
+      if (geometry) group.add(createStructureMesh(terrain, cells, geometry, material));
+    }
   };
   return { group, show };
 }
