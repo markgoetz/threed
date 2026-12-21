@@ -1,6 +1,8 @@
 import { createRng } from '../random/createRng';
 import { hashSeed } from '../random/hashSeed';
 import type { Terrain } from '../terrain/Terrain';
+import { cellToX } from '../terrain/cellToX';
+import { cellToY } from '../terrain/cellToY';
 import { TERRAIN_TYPE } from '../terrain/TERRAIN_TYPE';
 import { LAND_COVER } from '../timeline/LAND_COVER';
 import { MATERIAL } from '../timeline/MATERIAL';
@@ -19,19 +21,26 @@ const GROWTH = 0.1;
 const FULL_SIZE = 1200;
 const PEOPLE_PER_HOUSE = 5;
 const PEOPLE_PER_FARM = 8;
-/** Farms form a belt that starts this far out, leaving the middle for houses. */
-const FARMS_FROM = 11;
+/** Farms cluster around a point this far from the site, so the middle stays free for houses. */
+const FARMS_OFFSET = 8;
 
 /** The first arrival of people, and the residences and agriculture that follow. */
 export function createFounding(seed: string, terrain: Terrain): Founding {
   const rng = createRng(hashSeed(`${seed}:founding`));
   const settlements = findSites(terrain, rng).map((site) => ({ site }));
-  const plots = settlements.map(({ site }) => ({
-    houses: landAround(terrain, site, { from: 0, to: 30, allowed: [plain, shore, hill] }, rng),
-    farms: landAround(terrain, site, { from: FARMS_FROM, to: 40, allowed: [plain, shore] }, rng),
-    built: { houses: 0, farms: 0 },
-    next: { houses: 0, farms: 0 },
-  }));
+  const plots = settlements.map(({ site }) => {
+    const x = cellToX(site, terrain.size);
+    const y = cellToY(site, terrain.size);
+    // One side of the Settlement is farmed, rather than a ring all the way round it.
+    const angle = rng() * 2 * Math.PI;
+    const fields = { x: x + Math.cos(angle) * FARMS_OFFSET, y: y + Math.sin(angle) * FARMS_OFFSET };
+    return {
+      houses: landAround(terrain, { x, y }, { from: 0, to: 30, allowed: [plain, shore, hill] }, rng),
+      farms: landAround(terrain, fields, { from: 0, to: 40, allowed: [plain, shore] }, rng),
+      built: { houses: 0, farms: 0 },
+      next: { houses: 0, farms: 0 },
+    };
+  });
 
   /** Builds until the Settlement has `wanted` of a kind, or has no land left for it. */
   const build = (state: Snapshot, index: number, use: 'houses' | 'farms', wanted: number): void => {
