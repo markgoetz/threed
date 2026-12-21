@@ -1,0 +1,30 @@
+.toggle {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+}
+
+.toggle__button {
+  min-width: var(--toggle-min-width);
+  padding: var(--space-2) var(--space-5);
+  color: var(--hud-text);
+  font: var(--hud-font);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.toggle__button:hover {
+  background: var(--hud-hover);
+}
+
+.toggle__button[aria-pressed="true"] {
+  color: var(--hud-pressed-text);
+  background: var(--hud-pressed-bg);
+}
+
+.toggle__button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}

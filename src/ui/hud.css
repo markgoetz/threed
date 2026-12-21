@@ -1,7 +1,7 @@
 /* Chrome that floats over the canvas: text labels, panels and where they sit. */
 .hud-label {
   position: fixed;
-  left: var(--hud-inset);
+  left: var(--space-4);
   z-index: 1;
   color: var(--hud-text);
   font: var(--hud-font);
@@ -10,11 +10,11 @@
 }
 
 .hud-label--top {
-  top: var(--hud-inset);
+  top: var(--space-4);
 }
 
 .hud-label--bottom {
-  bottom: var(--hud-inset);
+  bottom: var(--space-4);
 }
 
 .hud-panel {
@@ -26,17 +26,17 @@
 }
 
 .hud-top-center {
-  top: var(--hud-inset);
+  top: var(--space-4);
   left: 50%;
   transform: translateX(-50%);
 }
 
 .hud-top-right {
-  top: var(--hud-inset);
-  right: var(--hud-inset);
+  top: var(--space-4);
+  right: var(--space-4);
 }
 
 .hud-bottom-right {
-  right: var(--hud-inset);
-  bottom: var(--hud-inset);
+  right: var(--space-4);
+  bottom: var(--space-4);
 }

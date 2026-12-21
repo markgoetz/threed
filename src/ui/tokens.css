@@ -10,7 +10,13 @@
   --hud-pressed-text: #000;
   --hud-shadow: 0 0 3px #000;
   --hud-font: 12px monospace;
-  --hud-inset: 8px;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --radius-small: 4px;
+  --toggle-min-width: 64px;
   --focus: #4da3ff;
   --marker: #ff3b30;
   --marker-halo: #fff;

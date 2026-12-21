@@ -14,22 +14,14 @@
       #ascii ul { position: absolute; top: 44px; right: 8px; margin: 0; padding: 8px 10px; list-style: none; color: #fff; font-size: 12px; background: #000c; border: 1px solid #555; }
       #ascii li b { display: inline-block; width: 2ch; }
       #timeline { position: fixed; top: 8px; right: 8px; z-index: 1; display: flex; gap: 6px; align-items: center; padding: 2px 6px; color: #fff; font: 12px monospace; background: #000c; border: 1px solid #555; border-radius: 6px; }
-      #view { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1; display: flex; gap: 2px; padding: 2px; background: #000c; border: 1px solid #555; border-radius: 6px; }
-      #view button { min-width: 64px; padding: 4px 10px; border: 0; border-radius: 4px; background: none; color: #fff; font: 12px monospace; cursor: pointer; }
-      #mode { position: fixed; bottom: 8px; right: 8px; z-index: 1; display: flex; gap: 2px; padding: 2px; background: #000c; border: 1px solid #555; border-radius: 6px; }
-      #mode button { min-width: 64px; padding: 4px 10px; border: 0; border-radius: 4px; background: none; color: #fff; font: 12px monospace; cursor: pointer; }
-      #mode button:hover { background: #fff3; }
-      #mode button[aria-pressed="true"] { background: #fff; color: #000; }
-      #ascii:not([hidden]) ~ #mode { display: none; }
-      #view button:hover { background: #fff3; }
-      #view button[aria-pressed="true"] { background: #fff; color: #000; }
+      #ascii:not([hidden]) ~ .camera-toggle { display: none; }
     </style>
   </head>
   <body>
     <canvas id="scene" class="scene"></canvas>
     <div id="ascii" hidden></div>
-    <div id="view" role="group" aria-label="View"></div>
-    <div id="mode" role="group" aria-label="Camera"></div>
+    <div id="view" class="hud-top-center" role="group" aria-label="View"></div>
+    <div id="mode" class="hud-bottom-right camera-toggle" role="group" aria-label="Camera"></div>
     <div id="seed" class="hud-label hud-label--top"></div>
     <div id="help" class="hud-label hud-label--bottom">click to look · WASD move · G walk/fly · space/C up and down (fly) · shift faster · esc release · M ASCII</div>
     <script type="module" src="/src/main.ts"></script>
