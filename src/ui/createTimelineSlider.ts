@@ -1,12 +1,13 @@
 import './timeline.css';
 
 /**
- * A slider over `steps` Snapshots, with [ and ] to step back and forward. `onStep` is called for
+ * A slider in `panel` over `steps` Snapshots, with [ and ] to step back and forward. `onStep` is called for
  * every change and returns the label to show beside the slider; the first call is for step 0.
  */
-export function createTimelineSlider(steps: number, onStep: (step: number) => string): void {
-  const panel = document.createElement('div');
-  panel.className = 'timeline hud-panel hud-top-right';
+export function createTimelineSlider(
+  panel: HTMLElement,
+  steps: number, onStep: (step: number) => string,
+): void {
   const slider = document.createElement('input');
   slider.type = 'range';
   slider.className = 'timeline__slider';
@@ -18,8 +19,7 @@ export function createTimelineSlider(steps: number, onStep: (step: number) => st
   const hint = document.createElement('span');
   hint.className = 'timeline__hint';
   hint.textContent = '[ ] to step';
-  panel.append(slider, label, hint);
-  document.body.append(panel);
+  panel.append(label, slider, hint);
 
   const show = (step: number): void => {
     slider.value = String(step);
@@ -28,8 +28,10 @@ export function createTimelineSlider(steps: number, onStep: (step: number) => st
   slider.addEventListener('input', () => {
     show(Number(slider.value));
   });
-  // Blurring on `input` would end a drag after its first step, so wait until release.
-  slider.addEventListener('change', () => slider.blur()); // keep WASD for the camera
+  // Blur after a pointer release so WASD keeps driving the camera, but not after arrow keys: those
+  // fire `change` too, and losing focus would break keyboard stepping. Waiting for release also
+  // avoids ending a drag after its first step.
+  slider.addEventListener('pointerup', () => slider.blur());
   window.addEventListener('keydown', (event) => {
     const delta = event.key === ']' ? 1 : event.key === '[' ? -1 : 0;
     if (delta) show(Math.min(steps - 1, Math.max(0, Number(slider.value) + delta)));
