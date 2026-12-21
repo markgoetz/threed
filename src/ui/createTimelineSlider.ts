@@ -12,7 +12,10 @@ export function createTimelineSlider(steps: number, onStep: (step: number) => st
   slider.value = '0';
   slider.setAttribute('aria-label', 'Timeline');
   const label = document.createElement('span');
-  panel.append(slider, label);
+  const hint = document.createElement('span');
+  hint.textContent = '[ ] to step';
+  hint.style.opacity = '0.6';
+  panel.append(slider, label, hint);
   document.body.append(panel);
 
   const show = (step: number): void => {
