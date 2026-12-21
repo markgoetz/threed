@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { cellCorners } from '../core/terrain/cellCorners';
+import { cellToX } from '../lib/cellToX';
+import { cellToY } from '../lib/cellToY';
 import type { Terrain } from '../core/terrain/Terrain';
 import { TERRAIN_TYPE } from '../core/terrain/TERRAIN_TYPE';
 import { LAND_COVER } from '../core/timeline/LAND_COVER';
@@ -35,9 +37,9 @@ export function createTerrainMesh(
     const color = landCover[cell] === LAND_COVER.forest ? FOREST : COLORS[type];
     const [a, b, c, d] = cellCorners(cell, size);
     for (const corner of [a, c, b, b, c, d]) {
-      positions[offset] = (corner % side) - size / 2;
+      positions[offset] = cellToX(corner, side) - size / 2;
       positions[offset + 1] = surface[corner] ?? 0;
-      positions[offset + 2] = Math.floor(corner / side) - size / 2;
+      positions[offset + 2] = cellToY(corner, side) - size / 2;
       color?.toArray(colors, offset);
       offset += 3;
     }

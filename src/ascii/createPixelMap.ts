@@ -1,3 +1,5 @@
+import { cellToX } from '../lib/cellToX';
+import { cellToY } from '../lib/cellToY';
 import type { GlyphKey } from './GlyphKey';
 import { meanColor } from './meanColor';
 
@@ -13,7 +15,7 @@ export function createPixelMap(grid: GlyphKey[], size: number, cell: number): HT
   const colors = new Map([...new Set(grid)].map((key) => [key, meanColor(key, cell)]));
   grid.forEach((key, index) => {
     context.fillStyle = colors.get(key) ?? 'transparent';
-    context.fillRect(index % size, Math.floor(index / size), 1, 1);
+    context.fillRect(cellToX(index, size), cellToY(index, size), 1, 1);
   });
   return image;
 }
