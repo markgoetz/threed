@@ -19,6 +19,8 @@
       #ascii:not([hidden]) ~ #seed, #ascii:not([hidden]) ~ #help { padding: 2px 4px; background: #000c; }
       #ascii ul { position: absolute; top: 8px; right: 8px; margin: 0; padding: 8px 10px; list-style: none; color: #fff; font-size: 12px; background: #000c; border: 1px solid #555; }
       #ascii li b { display: inline-block; width: 2ch; }
+      #timeline { position: fixed; top: 8px; right: 8px; z-index: 1; display: flex; gap: 6px; align-items: center; padding: 2px 6px; color: #fff; font: 12px monospace; background: #000c; border: 1px solid #555; border-radius: 6px; }
+      #ascii:not([hidden]) ~ #timeline { top: auto; bottom: 8px; right: 8px; }
       #view { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1; display: flex; gap: 2px; padding: 2px; background: #000c; border: 1px solid #555; border-radius: 6px; }
       #view button { min-width: 64px; padding: 4px 10px; border: 0; border-radius: 4px; background: none; color: #fff; font: 12px monospace; cursor: pointer; }
       #view button:hover { background: #fff3; }
