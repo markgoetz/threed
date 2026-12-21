@@ -1,4 +1,4 @@
-import { cellToY } from './cellToY';
+import { cellToY } from '../../lib/cellToY';
 
 /** Indexes of the four corners of `cell` in the (size + 1)² corner grid. */
 export function cellCorners(cell: number, size: number): [number, number, number, number] {

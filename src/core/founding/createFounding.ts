@@ -1,8 +1,8 @@
 import { createRng } from '../random/createRng';
 import { hashSeed } from '../random/hashSeed';
 import type { Terrain } from '../terrain/Terrain';
-import { cellToX } from '../terrain/cellToX';
-import { cellToY } from '../terrain/cellToY';
+import { cellToX } from '../../lib/cellToX';
+import { cellToY } from '../../lib/cellToY';
 import { TERRAIN_TYPE } from '../terrain/TERRAIN_TYPE';
 import { LAND_COVER } from '../timeline/LAND_COVER';
 import { MATERIAL } from '../timeline/MATERIAL';

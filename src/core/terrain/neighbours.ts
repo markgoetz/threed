@@ -1,4 +1,4 @@
-import { cellToX } from './cellToX';
+import { cellToX } from '../../lib/cellToX';
 
 /** Indexes of the Cells sharing an edge with `cell` in a `size`×`size` world. */
 export function neighbours(cell: number, size: number): number[] {

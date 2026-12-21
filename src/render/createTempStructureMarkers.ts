@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { cellCorners } from '../core/terrain/cellCorners';
-import { cellToX } from '../core/terrain/cellToX';
-import { cellToY } from '../core/terrain/cellToY';
+import { cellToX } from '../lib/cellToX';
+import { cellToY } from '../lib/cellToY';
 import type { Terrain } from '../core/terrain/Terrain';
 import type { Snapshot } from '../core/timeline/Snapshot';
 import { STRUCTURE_KIND } from '../core/timeline/STRUCTURE_KIND';

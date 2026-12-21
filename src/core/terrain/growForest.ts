@@ -3,8 +3,8 @@ import { createNoise2D } from '../random/createNoise2D';
 import { createRng } from '../random/createRng';
 import { hashSeed } from '../random/hashSeed';
 import { LAND_COVER } from '../timeline/LAND_COVER';
-import { cellToX } from './cellToX';
-import { cellToY } from './cellToY';
+import { cellToX } from '../../lib/cellToX';
+import { cellToY } from '../../lib/cellToY';
 import { TERRAIN_TYPE } from './TERRAIN_TYPE';
 
 /** Noise above this is wooded; raise it for sparser forest. */

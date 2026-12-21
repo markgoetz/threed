@@ -1,6 +1,6 @@
 import type { Rng } from '../random/Rng';
-import { cellToX } from '../terrain/cellToX';
-import { cellToY } from '../terrain/cellToY';
+import { cellToX } from '../../lib/cellToX';
+import { cellToY } from '../../lib/cellToY';
 import type { Terrain } from '../terrain/Terrain';
 
 /** How far, in Cells, jitter can reorder two Cells. It ragged-edges what would be a neat disc. */
