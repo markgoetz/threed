@@ -3,10 +3,9 @@ import { createAsciiView } from './ascii/createAsciiView';
 import { generateTimeline } from './core/timeline/generateTimeline';
 import { resolveSeed } from './core/random/resolveSeed';
 import { randomSeed } from './randomSeed';
-import { createTempTimelineControl } from './createTempTimelineControl';
 import { createFlyCamera } from './render/createFlyCamera';
-import { createTempStructureMarkers } from './render/createTempStructureMarkers';
-import { createTerrainMesh } from './render/createTerrainMesh';
+import { createWorldMeshes } from './render/createWorldMeshes';
+import { createTimelineSlider } from './ui/createTimelineSlider';
 import { createToggle } from './ui/createToggle';
 
 const { seed, generated } = resolveSeed(location.search, randomSeed);
@@ -39,17 +38,12 @@ const { terrain, snapshots } = generateTimeline(seed);
 const asciiRoot = document.querySelector<HTMLElement>('#ascii');
 if (!asciiRoot) throw new Error('index.html is missing the #ascii element');
 const ascii = createAsciiView(asciiRoot, terrain);
-// TEMPORARY: redraws both views for the chosen Snapshot.
-const shown = new THREE.Group();
-scene.add(shown);
-createTempTimelineControl(snapshots.length, (step) => {
+const world = createWorldMeshes(terrain);
+scene.add(world.group);
+createTimelineSlider(snapshots.length, (step) => {
   const snapshot = snapshots[step];
   if (!snapshot) throw new Error(`no Snapshot at step ${step}`);
-  shown.children.forEach((child) => {
-    if (child instanceof THREE.Mesh) child.geometry.dispose();
-  });
-  shown.clear();
-  shown.add(createTerrainMesh(terrain, snapshot), createTempStructureMarkers(terrain, snapshot));
+  world.show(snapshot);
   ascii.show(snapshot);
   const people = snapshot.population.reduce((sum, n) => sum + n, 0);
   return `step ${step} · year ${snapshot.year} · population ${people}`;

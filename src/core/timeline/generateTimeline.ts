@@ -4,6 +4,7 @@ import { growForest } from '../terrain/growForest';
 import { copySnapshot } from './copySnapshot';
 import { SNAPSHOT_COUNT } from './SNAPSHOT_COUNT';
 import type { Snapshot } from './Snapshot';
+import { createStructureKinds } from './createStructureKinds';
 import type { Timeline } from './Timeline';
 import { YEARS_PER_SNAPSHOT } from './YEARS_PER_SNAPSHOT';
 
@@ -16,7 +17,7 @@ export function generateTimeline(seed: string): Timeline {
   const state: Snapshot = {
     year: 0,
     landCover: growForest(seed, terrain.types, terrain.size),
-    structure: new Uint8Array(cells),
+    structure: createStructureKinds(cells),
     material: new Uint8Array(cells),
     road: new Uint8Array(cells),
     rail: new Uint8Array(cells),
