@@ -1,20 +1,23 @@
+import './timeline.css';
+
 /**
  * A slider over `steps` Snapshots, with [ and ] to step back and forward. `onStep` is called for
  * every change and returns the label to show beside the slider; the first call is for step 0.
  */
 export function createTimelineSlider(steps: number, onStep: (step: number) => string): void {
   const panel = document.createElement('div');
-  panel.id = 'timeline';
+  panel.className = 'timeline hud-panel hud-top-right';
   const slider = document.createElement('input');
   slider.type = 'range';
+  slider.className = 'timeline__slider';
   slider.min = '0';
   slider.max = String(steps - 1);
   slider.value = '0';
   slider.setAttribute('aria-label', 'Timeline');
   const label = document.createElement('span');
   const hint = document.createElement('span');
+  hint.className = 'timeline__hint';
   hint.textContent = '[ ] to step';
-  hint.style.opacity = '0.6';
   panel.append(slider, label, hint);
   document.body.append(panel);
 

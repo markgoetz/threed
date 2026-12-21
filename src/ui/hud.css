@@ -1,0 +1,42 @@
+/* Chrome that floats over the canvas: text labels, panels and where they sit. */
+.hud-label {
+  position: fixed;
+  left: var(--space-4);
+  z-index: 1;
+  color: var(--hud-text);
+  font: var(--hud-font);
+  text-shadow: var(--hud-shadow);
+  pointer-events: none;
+}
+
+.hud-label--top {
+  top: var(--space-4);
+}
+
+.hud-label--bottom {
+  bottom: var(--space-4);
+}
+
+.hud-panel {
+  position: fixed;
+  z-index: 1;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  border-radius: var(--hud-radius);
+}
+
+.hud-top-center {
+  top: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hud-top-right {
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.hud-bottom-right {
+  right: var(--space-4);
+  bottom: var(--space-4);
+}
