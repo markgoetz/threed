@@ -11,6 +11,8 @@ import { APPEARANCE_PARAMS } from './render/APPEARANCE_PARAMS';
 import { createCameraMode } from './render/createCameraMode';
 import { createLighting } from './render/createLighting';
 import { createWorldMeshes } from './render/createWorldMeshes';
+import { ERAS } from './core/timeline/ERAS';
+import { eraAt } from './core/timeline/eraAt';
 import type { TunedParams } from './tuning/TunedParams';
 import { createTimelineSlider } from './ui/createTimelineSlider';
 import { createToggle } from './ui/createToggle';
@@ -49,13 +51,13 @@ let world = createWorldMeshes(terrain, params.appearance);
 scene.add(world.group);
 const timelineRoot = document.querySelector<HTMLElement>('#timeline');
 if (!timelineRoot) throw new Error('index.html is missing the #timeline element');
-const refresh = createTimelineSlider(timelineRoot, snapshots.length, (step) => {
+const refresh = createTimelineSlider(timelineRoot, snapshots.length, ERAS, (step) => {
   const snapshot = snapshots[step];
   if (!snapshot) throw new Error(`no Snapshot at step ${step}`);
   world.show(snapshot);
   ascii.show(terrain, snapshot);
   const people = snapshot.population.reduce((sum, n) => sum + n, 0);
-  return `step ${step} · year ${snapshot.year} · population ${people}`;
+  return `${eraAt(step).name} · year ${snapshot.year} · population ${people}`;
 });
 
 // Dev only: `?tune` opens the tuning panel, which redraws the world from changed parameters.
