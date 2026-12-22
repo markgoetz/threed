@@ -25,10 +25,9 @@
   border-radius: var(--hud-radius);
 }
 
-.hud-top-center {
-  top: var(--space-4);
-  left: 50%;
-  transform: translateX(-50%);
+.hud-top-left {
+  top: var(--hud-below-label);
+  left: var(--space-4);
 }
 
 .hud-top-right {

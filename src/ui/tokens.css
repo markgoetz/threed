@@ -30,8 +30,9 @@
   --tuning-range-width: 100px;
   --tuning-number-width: 60px;
   --tuning-changed: #ffd54a;
+  --hud-below-label: 32px;
   --thumb-width: 16px;
-  --timeline-width: 200px;
+  --timeline-width: 520px;
   --era-font-size: 10px;
   --era-label-height: 12px;
 }
