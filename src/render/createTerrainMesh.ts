@@ -11,7 +11,7 @@ import type { AppearanceParams } from './AppearanceParams';
 /** One flat-shaded mesh, one world unit per Cell, centred on the origin. */
 export function createTerrainMesh(
   { size, heights, types }: Terrain,
-  { landCover }: Snapshot,
+  { landCover, road, rail }: Snapshot,
   ground: AppearanceParams['ground'],
 ): THREE.Mesh {
   const colorOf: Record<number, THREE.Color> = {
@@ -23,6 +23,9 @@ export function createTerrainMesh(
     [TERRAIN_TYPE.mountain]: new THREE.Color(ground.mountain),
   };
   const forest = new THREE.Color(ground.forest);
+  // Paved over the ground rather than modelled, so a road follows the terrain exactly.
+  const roadColor = new THREE.Color(ground.road);
+  const railColor = new THREE.Color(ground.rail);
   const side = size + 1;
   const surface = heights.slice();
   // The sea is flat, including the corners it shares with land, so the mesh stays watertight.
@@ -35,7 +38,8 @@ export function createTerrainMesh(
   const colors = new Float32Array(size * size * 18);
   let offset = 0;
   types.forEach((type, cell) => {
-    const color = landCover[cell] === LAND_COVER.forest ? forest : colorOf[type];
+    const base = landCover[cell] === LAND_COVER.forest ? forest : colorOf[type];
+    const color = rail[cell] ? railColor : road[cell] ? roadColor : base;
     const [a, b, c, d] = cellCorners(cell, size);
     for (const corner of [a, c, b, b, c, d]) {
       positions[offset] = cellToX(corner, side) - size / 2;

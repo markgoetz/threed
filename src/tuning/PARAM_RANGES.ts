@@ -63,5 +63,10 @@ export const PARAM_RANGES: ParamRanges = {
       rowWidth: [0.02, 0.5, 0.01],
       cropHeight: [0.02, 1, 0.01],
     },
+    market: {
+      stripes: [1, 12, 1],
+      width: [0.3, 1, 0.01],
+      awningHeight: [0.3, 2, 0.01],
+    },
   },
 };

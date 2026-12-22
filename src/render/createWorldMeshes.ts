@@ -6,6 +6,7 @@ import type { StructureKind } from '../core/timeline/StructureKind';
 import type { AppearanceParams } from './AppearanceParams';
 import { createFarmGeometry } from './createFarmGeometry';
 import { createHouseGeometry } from './createHouseGeometry';
+import { createMarketGeometry } from './createMarketGeometry';
 import { createStructureMesh } from './createStructureMesh';
 import { createTerrainMesh } from './createTerrainMesh';
 
@@ -24,6 +25,7 @@ export function createWorldMeshes(terrain: Terrain, appearance: AppearanceParams
   const geometries: Partial<Record<StructureKind, THREE.BufferGeometry>> = {
     [STRUCTURE_KIND.house]: createHouseGeometry(appearance.house),
     [STRUCTURE_KIND.farm]: createFarmGeometry(appearance.farm),
+    [STRUCTURE_KIND.market]: createMarketGeometry(appearance.market),
   };
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true });
 

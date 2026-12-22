@@ -20,6 +20,8 @@ export const APPEARANCE_PARAMS = {
     hill: '#84812a',
     mountain: '#6e4833',
     forest: '#3f6b3a',
+    road: '#b08d62',
+    rail: '#4a4a52',
   },
   house: {
     wall: '#c9a77a',
@@ -37,5 +39,15 @@ export const APPEARANCE_PARAMS = {
     rowSpacing: 0.3,
     rowWidth: 0.16,
     cropHeight: 0.12,
+  },
+  market: {
+    post: '#6b4a2b',
+    counter: '#c9a77a',
+    awning: '#d8402f',
+    stripe: '#f2ead0',
+    stripes: 4,
+    /** Of the awning. */
+    width: 0.9,
+    awningHeight: 0.68,
   },
 };
