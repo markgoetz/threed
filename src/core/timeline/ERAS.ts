@@ -1,10 +1,10 @@
 import type { Era } from './Era';
 
 /**
- * In order. Commerce waits until every Settlement has arrived (the last at step 25), so markets
- * serve the whole map rather than the first Settlement alone.
+ * In order. Commerce begins at year 50, while later Settlements are still arriving (the last at
+ * step 25); each gets its market as it is founded.
  */
 export const ERAS: readonly Era[] = [
   { name: 'Founding', firstStep: 0 },
-  { name: 'Commerce', firstStep: 30 },
+  { name: 'Commerce', firstStep: 10 },
 ];

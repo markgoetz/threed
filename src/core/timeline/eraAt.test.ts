@@ -15,8 +15,8 @@ describe('Eras', () => {
   it('cover every step, changing only at a boundary', () => {
     const names = Array.from({ length: SNAPSHOT_COUNT }, (_, step) => eraAt(step).name);
     expect(names[0]).toBe('Founding');
-    expect(names[29]).toBe('Founding');
-    expect(names[30]).toBe('Commerce');
+    expect(names[9]).toBe('Founding');
+    expect(names[10]).toBe('Commerce');
     expect(new Set(names).size).toBe(ERAS.length);
   });
 });
