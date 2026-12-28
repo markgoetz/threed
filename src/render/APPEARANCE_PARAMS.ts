@@ -20,7 +20,7 @@ export const APPEARANCE_PARAMS = {
     hill: '#84812a',
     mountain: '#6e4833',
     forest: '#3f6b3a',
-    road: '#b08d62',
+    road: '#a1907b',
     rail: '#4a4a52',
   },
   house: {

@@ -58,7 +58,7 @@ export const GENERATION_PARAMS = {
     /** A Settlement this big has outgrown one market. */
     secondMarketAt: 400,
     /** 0 lays roads in straight runs and right angles; 1 winds them over the gentlest ground. */
-    terrainFollowing: 0.5,
+    terrainFollowing: 1,
   },
   layout: {
     houseReach: 30,
