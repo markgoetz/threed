@@ -17,7 +17,7 @@ export const GENERATION_PARAMS = {
   },
   terrainTypes: {
     /** Percentiles of height. */
-    hillFrom: 0.72,
+    hillFrom: 0.71,
     mountainFrom: 0.9,
     /** Height difference across one Cell that makes it too steep to count as plain. */
     steep: 1.2,
@@ -32,9 +32,9 @@ export const GENERATION_PARAMS = {
     woodWidth: 30,
   },
   sites: {
-    count: 4,
+    count: 10,
     /** Distance between sites, so each Settlement has room to grow before it meets another. */
-    apart: 50,
+    apart: 48,
     /** How far settlers look around a Cell to judge it. */
     reach: 8,
     /** Worth this many Cells of flat ground: people settle by fresh water when they can. */
@@ -44,11 +44,11 @@ export const GENERATION_PARAMS = {
   },
   growth: {
     /** Snapshot steps between one Settlement's arrival and the next. */
-    stepsBetweenArrivals: 8,
-    settlers: 12,
+    stepsBetweenArrivals: 2,
+    settlers: 21,
     /** Growth per step while a Settlement is small; it slows to nothing at `fullSize`. */
-    rate: 0.1,
-    fullSize: 1200,
+    rate: 0.15,
+    fullSize: 3650,
     peoplePerHouse: 5,
     peoplePerFarm: 16,
   },
@@ -58,7 +58,7 @@ export const GENERATION_PARAMS = {
     /** Farms cluster around a point this far from the site, so the middle stays free for houses. */
     farmsOffset: 8,
     /** How far jitter can reorder two Cells. It ragged-edges what would be a neat disc. */
-    jitter: 4,
+    jitter: 14.5,
     /** Extra distance for land across a river: bridges are not built yet, so it is a detour. */
     crossingPenalty: 12,
   },
