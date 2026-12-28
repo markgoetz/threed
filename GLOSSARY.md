@@ -41,6 +41,10 @@ _Avoid_: Building (too narrow: parks and wells are not buildings)
 A named span of the Timeline (e.g. Founding, Commerce, Trade, Civic Improvement, Industrial, Post-Industrial) that sets which building materials and structures are available.
 _Avoid_: Period, age, stage
 
+**Parameter**:
+A named number or colour that shapes Generation or how the world is drawn. The same seed and Parameters yield the same Timeline.
+_Avoid_: Constant, setting, config
+
 **Generation**:
 The seeded, scripted procedure that produces the whole Timeline up front when the application loads.
 _Avoid_: Simulation (it is not a live simulation)

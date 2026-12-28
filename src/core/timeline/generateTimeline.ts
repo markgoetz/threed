@@ -1,4 +1,6 @@
 import { createFounding } from '../founding/createFounding';
+import { GENERATION_PARAMS } from '../params/GENERATION_PARAMS';
+import type { GenerationParams } from '../params/GenerationParams';
 import { generateTerrain } from '../terrain/generateTerrain';
 import { growForest } from '../terrain/growForest';
 import { copySnapshot } from './copySnapshot';
@@ -9,14 +11,14 @@ import type { Timeline } from './Timeline';
 import { YEARS_PER_SNAPSHOT } from './YEARS_PER_SNAPSHOT';
 
 /** The whole history for a seed. Year 0 is wilderness. */
-export function generateTimeline(seed: string): Timeline {
-  const terrain = generateTerrain(seed);
+export function generateTimeline(seed: string, params: GenerationParams = GENERATION_PARAMS): Timeline {
+  const terrain = generateTerrain(seed, params);
   const cells = terrain.size * terrain.size;
-  const founding = createFounding(seed, terrain);
+  const founding = createFounding(seed, terrain, params);
   const { settlements } = founding;
   const state: Snapshot = {
     year: 0,
-    landCover: growForest(seed, terrain.types, terrain.size),
+    landCover: growForest(seed, terrain.types, terrain.size, params.forest),
     structure: createStructureKinds(cells),
     material: new Uint8Array(cells),
     road: new Uint8Array(cells),
