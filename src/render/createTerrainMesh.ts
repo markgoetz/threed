@@ -6,22 +6,23 @@ import type { Terrain } from '../core/terrain/Terrain';
 import { TERRAIN_TYPE } from '../core/terrain/TERRAIN_TYPE';
 import { LAND_COVER } from '../core/timeline/LAND_COVER';
 import type { Snapshot } from '../core/timeline/Snapshot';
-
-const COLORS: Record<number, THREE.Color> = {
-  [TERRAIN_TYPE.water]: new THREE.Color(0x2f6690),
-  [TERRAIN_TYPE.river]: new THREE.Color(0x4a92c4),
-  [TERRAIN_TYPE.shore]: new THREE.Color(0xd8c690),
-  [TERRAIN_TYPE.plain]: new THREE.Color(0x92ad6c),
-  [TERRAIN_TYPE.hill]: new THREE.Color(0x84812a),
-  [TERRAIN_TYPE.mountain]: new THREE.Color(0x6e4833),
-};
-const FOREST = new THREE.Color(0x3f6b3a);
+import type { AppearanceParams } from './AppearanceParams';
 
 /** One flat-shaded mesh, one world unit per Cell, centred on the origin. */
 export function createTerrainMesh(
   { size, heights, types }: Terrain,
   { landCover }: Snapshot,
+  ground: AppearanceParams['ground'],
 ): THREE.Mesh {
+  const colorOf: Record<number, THREE.Color> = {
+    [TERRAIN_TYPE.water]: new THREE.Color(ground.water),
+    [TERRAIN_TYPE.river]: new THREE.Color(ground.river),
+    [TERRAIN_TYPE.shore]: new THREE.Color(ground.shore),
+    [TERRAIN_TYPE.plain]: new THREE.Color(ground.plain),
+    [TERRAIN_TYPE.hill]: new THREE.Color(ground.hill),
+    [TERRAIN_TYPE.mountain]: new THREE.Color(ground.mountain),
+  };
+  const forest = new THREE.Color(ground.forest);
   const side = size + 1;
   const surface = heights.slice();
   // The sea is flat, including the corners it shares with land, so the mesh stays watertight.
@@ -34,7 +35,7 @@ export function createTerrainMesh(
   const colors = new Float32Array(size * size * 18);
   let offset = 0;
   types.forEach((type, cell) => {
-    const color = landCover[cell] === LAND_COVER.forest ? FOREST : COLORS[type];
+    const color = landCover[cell] === LAND_COVER.forest ? forest : colorOf[type];
     const [a, b, c, d] = cellCorners(cell, size);
     for (const corner of [a, c, b, b, c, d]) {
       positions[offset] = cellToX(corner, side) - size / 2;
