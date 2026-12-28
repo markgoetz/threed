@@ -37,7 +37,8 @@ export function startTuning(
 
   const saved = pruneOverrides(flattenParams(params), store.load());
   store.save(saved);
-  document.body.append(createTuningPanel(params, saved, areas.split(','), context, update));
+  const sidebar = document.querySelector('#sidebar') ?? document.body;
+  sidebar.prepend(createTuningPanel(params, saved, areas.split(','), context, update));
   retune(applyOverrides(params, saved));
   keepViewpoint(camera);
 }

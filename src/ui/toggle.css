@@ -4,6 +4,11 @@
   padding: var(--space-1);
 }
 
+/* A view with no use for the camera toggle sets the property to hide it. */
+.toggle.camera-toggle {
+  display: var(--camera-toggle-display, flex);
+}
+
 .toggle__button {
   min-width: var(--toggle-min-width);
   padding: var(--space-2) var(--space-5);

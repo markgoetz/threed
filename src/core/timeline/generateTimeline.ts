@@ -1,3 +1,4 @@
+import { createCommerce } from '../commerce/createCommerce';
 import { createFounding } from '../founding/createFounding';
 import { GENERATION_PARAMS } from '../params/GENERATION_PARAMS';
 import type { GenerationParams } from '../params/GenerationParams';
@@ -16,6 +17,7 @@ export function generateTimeline(seed: string, params: GenerationParams = GENERA
   const cells = terrain.size * terrain.size;
   const founding = createFounding(seed, terrain, params);
   const { settlements } = founding;
+  const commerce = createCommerce(terrain, settlements, params);
   const state: Snapshot = {
     year: 0,
     landCover: growForest(seed, terrain.types, terrain.size, params.forest),
@@ -27,7 +29,10 @@ export function generateTimeline(seed: string, params: GenerationParams = GENERA
     joinedTo: Uint16Array.from(settlements.keys()),
   };
   const snapshots = Array.from({ length: SNAPSHOT_COUNT }, (_, step) => {
-    if (step > 0) founding.advance(state, step);
+    if (step > 0) {
+      founding.advance(state, step);
+      commerce.advance(state, step);
+    }
     return copySnapshot(state, step * YEARS_PER_SNAPSHOT);
   });
   return { terrain, settlements, snapshots };

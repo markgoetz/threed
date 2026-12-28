@@ -50,6 +50,7 @@ Done when the typecheck passes and moving the control changes the world.
 ## Couplings worth telling the user
 
 - `relief.seaShare` and `terrainTypes.hillFrom`/`mountainFrom` are percentiles. `relief.heightScale` therefore leaves the sea and mountains the same size, but makes more ground count as too steep for plain.
+- `commerce.startYear` moves the Commerce marker on the Timeline slider; nothing commercial exists before it, so scrub past it to judge `commerce`.
 - All of `sites`, `growth` and `layout` draw from one random stream. Changing one can move Settlements or reshuffle houses as a side effect, so judge the overall pattern rather than one house.
 - A look at one seed can mislead. Before keeping `generation` values, suggest trying them on another: changing `seed` in the URL keeps the changes in the same tab.
 - The ASCII view has its own palette in `src/ascii/GLYPHS.ts`, which the panel does not cover.

@@ -35,6 +35,11 @@ export const PARAM_RANGES: ParamRanges = {
       peoplePerHouse: [1, 20, 1],
       peoplePerFarm: [1, 60, 1],
     },
+    commerce: {
+      startYear: [5, 500, 5],
+      secondMarketAt: [20, 6000, 10],
+      terrainFollowing: [0, 1, 0.05],
+    },
     layout: {
       houseReach: [5, 80, 1],
       farmReach: [5, 80, 1],
@@ -62,6 +67,11 @@ export const PARAM_RANGES: ParamRanges = {
       rowSpacing: [0.05, 0.5, 0.01],
       rowWidth: [0.02, 0.5, 0.01],
       cropHeight: [0.02, 1, 0.01],
+    },
+    market: {
+      stripes: [1, 12, 1],
+      width: [0.3, 1, 0.01],
+      awningHeight: [0.3, 2, 0.01],
     },
   },
 };

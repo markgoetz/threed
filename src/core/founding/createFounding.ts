@@ -47,7 +47,7 @@ export function createFounding(
     while (plot.built[use] < wanted) {
       const cell = plot[use][plot.next[use]++];
       if (cell === undefined) return;
-      if (state.structure[cell] !== STRUCTURE_KIND.none) continue;
+      if (state.structure[cell] !== STRUCTURE_KIND.none || state.road[cell]) continue;
       state.structure[cell] = use === 'houses' ? STRUCTURE_KIND.house : STRUCTURE_KIND.farm;
       state.material[cell] = MATERIAL.wood;
       state.landCover[cell] = LAND_COVER.open;

@@ -11,6 +11,8 @@ import { APPEARANCE_PARAMS } from './render/APPEARANCE_PARAMS';
 import { createCameraMode } from './render/createCameraMode';
 import { createLighting } from './render/createLighting';
 import { createWorldMeshes } from './render/createWorldMeshes';
+import { eraAt } from './core/timeline/eraAt';
+import { erasOf } from './core/timeline/erasOf';
 import type { TunedParams } from './tuning/TunedParams';
 import { createTimelineSlider } from './ui/createTimelineSlider';
 import { createToggle } from './ui/createToggle';
@@ -39,23 +41,26 @@ let params: TunedParams = { generation: GENERATION_PARAMS, appearance: APPEARANC
 const light = createLighting(scene);
 light(params.appearance.light);
 let { terrain, snapshots } = generateTimeline(seed, params.generation);
+let eras = erasOf(params.generation);
 const modeRoot = document.querySelector<HTMLElement>('#mode');
 if (!modeRoot) throw new Error('index.html is missing the #mode element');
 const fly = createCameraMode(camera, canvas, () => terrain, modeRoot);
 const asciiRoot = document.querySelector<HTMLElement>('#ascii');
 if (!asciiRoot) throw new Error('index.html is missing the #ascii element');
-const ascii = createAsciiView(asciiRoot, terrain.size);
+const legendRoot = document.querySelector<HTMLElement>('#legend');
+if (!legendRoot) throw new Error('index.html is missing the #legend element');
+const ascii = createAsciiView(asciiRoot, legendRoot, terrain.size);
 let world = createWorldMeshes(terrain, params.appearance);
 scene.add(world.group);
 const timelineRoot = document.querySelector<HTMLElement>('#timeline');
 if (!timelineRoot) throw new Error('index.html is missing the #timeline element');
-const refresh = createTimelineSlider(timelineRoot, snapshots.length, (step) => {
+const refresh = createTimelineSlider(timelineRoot, snapshots.length, eras, (step) => {
   const snapshot = snapshots[step];
   if (!snapshot) throw new Error(`no Snapshot at step ${step}`);
   world.show(snapshot);
   ascii.show(terrain, snapshot);
   const people = snapshot.population.reduce((sum, n) => sum + n, 0);
-  return `step ${step} · year ${snapshot.year} · population ${people}`;
+  return `${eraAt(eras, step).name} · year ${snapshot.year} · population ${people}`;
 });
 
 // Dev only: `?tune` opens the tuning panel, which redraws the world from changed parameters.
@@ -65,12 +70,13 @@ if (import.meta.env.DEV && tune !== null) {
   startTuning(params, tune, camera, (next) => {
     if (next.generation !== params.generation) ({ terrain, snapshots } = generateTimeline(seed, next.generation));
     params = next;
+    eras = erasOf(params.generation);
     light(params.appearance.light);
     scene.remove(world.group);
     world.dispose();
     world = createWorldMeshes(terrain, params.appearance);
     scene.add(world.group);
-    refresh();
+    refresh(eras);
   });
 }
 
@@ -78,6 +84,7 @@ const help = document.querySelector('#help');
 const flyHelp = help?.textContent ?? '';
 const showView = (view: 'ascii' | '3d'): void => {
   asciiRoot.hidden = view === '3d';
+  legendRoot.hidden = asciiRoot.hidden;
   if (help) help.textContent = asciiRoot.hidden ? flyHelp : 'drag to pan · scroll to zoom · WASD move camera · M 3D';
   if (asciiRoot.hidden) return;
   document.exitPointerLock();

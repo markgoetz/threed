@@ -17,8 +17,8 @@
 }
 
 /* The camera toggle does nothing here, so it would only cover the map. */
-.ascii:not([hidden]) ~ .camera-toggle {
-  display: none;
+.ascii:not([hidden]) ~ .hud-row {
+  --camera-toggle-display: none;
 }
 
 .ascii__canvas {
@@ -49,13 +49,10 @@
 }
 
 .ascii__legend {
-  position: absolute;
-  top: var(--legend-top);
-  right: var(--space-4);
   margin: 0;
   padding: var(--space-4) var(--space-5);
   color: var(--hud-text);
-  font-size: var(--hud-font-size);
+  font: var(--hud-font);
   list-style: none;
   background: var(--hud-bg);
   border: 1px solid var(--hud-border);

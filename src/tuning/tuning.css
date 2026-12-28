@@ -1,12 +1,15 @@
-.tuning {
-  top: var(--legend-top);
-  left: var(--space-4);
-  max-height: var(--tuning-max-height);
+/* Placed by the column, so it drops the fixed position of a lone panel. */
+.tuning.hud-panel {
+  position: static;
+
+  /* Shrinks and scrolls rather than push what is under it off the screen. */
+  min-height: 0;
   width: var(--tuning-width);
   padding: var(--space-3);
   overflow-y: auto;
   color: var(--hud-text);
   font: var(--hud-font);
+  pointer-events: auto;
 }
 
 .tuning__actions {
