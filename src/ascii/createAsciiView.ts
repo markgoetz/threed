@@ -15,15 +15,15 @@ const WHEEL_RATE = 0.0015;
 const MARGIN = 40;
 
 /**
- * A top-down glyph map filling `root`: drag to pan, wheel to zoom. `show` draws a Snapshot;
+ * A top-down glyph map of `size`×`size` Cells filling `root`: drag to pan, wheel to zoom. `show` draws a Snapshot;
  * `placeCamera` takes a position in Cells from the north-west corner and a heading in radians
  * clockwise from north. Call `resize` after `root` becomes visible or changes size.
  */
 export function createAsciiView(
   root: HTMLElement,
-  terrain: Terrain,
+  size: number,
 ): {
-  show: (snapshot: Snapshot) => void;
+  show: (terrain: Terrain, snapshot: Snapshot) => void;
   placeCamera: (column: number, row: number, heading: number) => void;
   resize: () => void;
 } {
@@ -39,7 +39,7 @@ export function createAsciiView(
   const context = canvas.getContext('2d');
   if (!context) throw new Error('the ASCII view needs a 2D canvas');
 
-  const paint = createMapPainter(context, terrain.size);
+  const paint = createMapPainter(context, size);
 
   let grid: GlyphKey[] = [];
   let viewport: Viewport | undefined;
@@ -77,10 +77,10 @@ export function createAsciiView(
     canvas.width = width * window.devicePixelRatio;
     canvas.height = height * window.devicePixelRatio;
     // The first time there is a size to work with, fit the whole map and centre it.
-    const cell = Math.min(width, height) / terrain.size;
+    const cell = Math.min(width, height) / size;
     viewport ??= {
-      x: (width - cell * terrain.size) / 2,
-      y: (height - cell * terrain.size) / 2,
+      x: (width - cell * size) / 2,
+      y: (height - cell * size) / 2,
       cell,
     };
     redraw();
@@ -104,7 +104,7 @@ export function createAsciiView(
   );
 
   return {
-    show: (snapshot) => {
+    show: (terrain, snapshot) => {
       grid = createGlyphGrid(terrain, snapshot);
       renderLegend(legend, legendKeys(terrain, grid));
       redraw();

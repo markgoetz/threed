@@ -1,16 +1,18 @@
+import type { GenerationParams } from '../params/GenerationParams';
 import { cellCorners } from './cellCorners';
 import { createMinQueue } from './createMinQueue';
 import type { Hydrology } from './Hydrology';
 import { neighbours } from './neighbours';
 
-/** How many Cells must drain through a Cell before it is a river. */
-const CATCHMENT = 400;
-
 /**
  * Finds the sea and routes rivers to it by priority flood: working inland from the sea, lowest
  * first, gives every Cell a downstream neighbour, so no river can get stuck in a hollow.
  */
-export function carveRivers(elevation: Float32Array, size: number): Hydrology {
+export function carveRivers(
+  elevation: Float32Array,
+  size: number,
+  { catchment }: GenerationParams['rivers'],
+): Hydrology {
   const count = size * size;
   const height = Float32Array.from({ length: count }, (_, cell) =>
     cellCorners(cell, size).reduce((sum, c) => sum + (elevation[c] ?? 0) / 4, 0),
@@ -52,7 +54,7 @@ export function carveRivers(elevation: Float32Array, size: number): Hydrology {
     const to = downstream[cell] ?? -1;
     if (to < 0) continue;
     drained[to] = (drained[to] ?? 0) + (drained[cell] ?? 0);
-    if ((drained[cell] ?? 0) >= CATCHMENT) river[cell] = 1;
+    if ((drained[cell] ?? 0) >= catchment) river[cell] = 1;
   }
 
   // Water must not rise downstream. Cutting through a hollow's rim leaves a gorge, where raising

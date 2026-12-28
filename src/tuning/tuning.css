@@ -1,0 +1,78 @@
+.tuning {
+  top: var(--legend-top);
+  left: var(--space-4);
+  max-height: var(--tuning-max-height);
+  width: var(--tuning-width);
+  padding: var(--space-3);
+  overflow-y: auto;
+  color: var(--hud-text);
+  font: var(--hud-font);
+}
+
+.tuning__actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.tuning__button {
+  flex: 1;
+  padding: var(--space-2);
+  color: var(--hud-pressed-text);
+  font: var(--hud-font);
+  background: var(--hud-pressed-bg);
+  border: 0;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.tuning__button:disabled {
+  opacity: var(--hud-dim);
+  cursor: default;
+}
+
+.tuning__title {
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+
+.tuning__row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-1) 0;
+}
+
+.tuning__name {
+  flex: 1;
+}
+
+.tuning__row--changed .tuning__name {
+  color: var(--tuning-changed);
+}
+
+.tuning__range {
+  width: var(--tuning-range-width);
+}
+
+.tuning__number {
+  width: var(--tuning-number-width);
+  color: var(--hud-text);
+  font: var(--hud-font);
+  background: none;
+  border: 1px solid var(--hud-border);
+  border-radius: var(--radius-small);
+}
+
+.tuning__reset {
+  padding: 0 var(--space-1);
+  color: var(--hud-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+.tuning__row--changed .tuning__reset {
+  visibility: visible;
+}

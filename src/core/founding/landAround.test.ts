@@ -24,6 +24,7 @@ describe('landAround across a river', () => {
     { from: 0, to: 20, allowed: [TERRAIN_TYPE.plain] },
     createRng(1),
     walkableFrom(terrain, site),
+    { jitter: 4, crossingPenalty: 12 },
   );
 
   it('fills most of the near bank before the far bank', () => {

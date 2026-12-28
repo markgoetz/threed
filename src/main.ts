@@ -3,11 +3,15 @@ import './ui/tokens.css';
 import './ui/base.css';
 import './ui/hud.css';
 import { createAsciiView } from './ascii/createAsciiView';
+import { GENERATION_PARAMS } from './core/params/GENERATION_PARAMS';
 import { generateTimeline } from './core/timeline/generateTimeline';
 import { resolveSeed } from './core/random/resolveSeed';
 import { randomSeed } from './randomSeed';
+import { APPEARANCE_PARAMS } from './render/APPEARANCE_PARAMS';
 import { createCameraMode } from './render/createCameraMode';
+import { createLighting } from './render/createLighting';
 import { createWorldMeshes } from './render/createWorldMeshes';
+import type { TunedParams } from './tuning/TunedParams';
 import { createTimelineSlider } from './ui/createTimelineSlider';
 import { createToggle } from './ui/createToggle';
 
@@ -27,34 +31,48 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x9fc4e0);
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 2000);
 camera.position.set(0, 160, 200);
 camera.lookAt(0, 0, 0);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5));
-const sun = new THREE.DirectionalLight(0xfff2dd, 1.5);
-sun.position.set(1, 1, 0.5);
-scene.add(sun);
-const { terrain, snapshots } = generateTimeline(seed);
+let params: TunedParams = { generation: GENERATION_PARAMS, appearance: APPEARANCE_PARAMS };
+const light = createLighting(scene);
+light(params.appearance.light);
+let { terrain, snapshots } = generateTimeline(seed, params.generation);
 const modeRoot = document.querySelector<HTMLElement>('#mode');
 if (!modeRoot) throw new Error('index.html is missing the #mode element');
-const fly = createCameraMode(camera, canvas, terrain, modeRoot);
+const fly = createCameraMode(camera, canvas, () => terrain, modeRoot);
 const asciiRoot = document.querySelector<HTMLElement>('#ascii');
 if (!asciiRoot) throw new Error('index.html is missing the #ascii element');
-const ascii = createAsciiView(asciiRoot, terrain);
-const world = createWorldMeshes(terrain);
+const ascii = createAsciiView(asciiRoot, terrain.size);
+let world = createWorldMeshes(terrain, params.appearance);
 scene.add(world.group);
 const timelineRoot = document.querySelector<HTMLElement>('#timeline');
 if (!timelineRoot) throw new Error('index.html is missing the #timeline element');
-createTimelineSlider(timelineRoot, snapshots.length, (step) => {
+const refresh = createTimelineSlider(timelineRoot, snapshots.length, (step) => {
   const snapshot = snapshots[step];
   if (!snapshot) throw new Error(`no Snapshot at step ${step}`);
   world.show(snapshot);
-  ascii.show(snapshot);
+  ascii.show(terrain, snapshot);
   const people = snapshot.population.reduce((sum, n) => sum + n, 0);
   return `step ${step} · year ${snapshot.year} · population ${people}`;
 });
+
+// Dev only: `?tune` opens the tuning panel, which redraws the world from changed parameters.
+const tune = new URLSearchParams(location.search).get('tune');
+if (import.meta.env.DEV && tune !== null) {
+  const { startTuning } = await import('./tuning/startTuning');
+  startTuning(params, tune, camera, (next) => {
+    if (next.generation !== params.generation) ({ terrain, snapshots } = generateTimeline(seed, next.generation));
+    params = next;
+    light(params.appearance.light);
+    scene.remove(world.group);
+    world.dispose();
+    world = createWorldMeshes(terrain, params.appearance);
+    scene.add(world.group);
+    refresh();
+  });
+}
 
 const help = document.querySelector('#help');
 const flyHelp = help?.textContent ?? '';

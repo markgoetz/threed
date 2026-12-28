@@ -1,3 +1,4 @@
+import type { GenerationParams } from '../params/GenerationParams';
 import { createRng } from '../random/createRng';
 import { hashSeed } from '../random/hashSeed';
 import type { Terrain } from '../terrain/Terrain';
@@ -14,31 +15,26 @@ import { landAround } from './landAround';
 import { walkableFrom } from './walkableFrom';
 
 const { plain, shore, hill } = TERRAIN_TYPE;
-/** Snapshot steps between one Settlement's arrival and the next. */
-const STEPS_BETWEEN_ARRIVALS = 8;
-const SETTLERS = 12;
-/** Growth per step while a Settlement is small; it slows to nothing at `FULL_SIZE`. */
-const GROWTH = 0.1;
-const FULL_SIZE = 1200;
-const PEOPLE_PER_HOUSE = 5;
-const PEOPLE_PER_FARM = 16;
-/** Farms cluster around a point this far from the site, so the middle stays free for houses. */
-const FARMS_OFFSET = 8;
 
 /** The first arrival of people, and the residences and agriculture that follow. */
-export function createFounding(seed: string, terrain: Terrain): Founding {
+export function createFounding(
+  seed: string,
+  terrain: Terrain,
+  { sites, growth: pace, layout }: GenerationParams,
+): Founding {
   const rng = createRng(hashSeed(`${seed}:founding`));
-  const settlements = findSites(terrain, rng).map((site) => ({ site }));
+  const settlements = findSites(terrain, rng, sites).map((site) => ({ site }));
   const plots = settlements.map(({ site }) => {
     const x = cellToX(site, terrain.size);
     const y = cellToY(site, terrain.size);
     // One side of the Settlement is farmed, rather than a ring all the way round it.
     const walkable = walkableFrom(terrain, site);
     const angle = rng() * 2 * Math.PI;
-    const fields = { x: x + Math.cos(angle) * FARMS_OFFSET, y: y + Math.sin(angle) * FARMS_OFFSET };
+    const { houseReach, farmReach } = layout;
+    const fields = { x: x + Math.cos(angle) * layout.farmsOffset, y: y + Math.sin(angle) * layout.farmsOffset };
     return {
-      houses: landAround(terrain, { x, y }, { from: 0, to: 30, allowed: [plain, shore, hill] }, rng, walkable),
-      farms: landAround(terrain, fields, { from: 0, to: 40, allowed: [plain, shore] }, rng, walkable),
+      houses: landAround(terrain, { x, y }, { from: 0, to: houseReach, allowed: [plain, shore, hill] }, rng, walkable, layout),
+      farms: landAround(terrain, fields, { from: 0, to: farmReach, allowed: [plain, shore] }, rng, walkable, layout),
       built: { houses: 0, farms: 0 },
       next: { houses: 0, farms: 0 },
     };
@@ -61,16 +57,16 @@ export function createFounding(seed: string, terrain: Terrain): Founding {
 
   const advance = (state: Snapshot, step: number): void => {
     plots.forEach((plot, i) => {
-      const arrival = 1 + i * STEPS_BETWEEN_ARRIVALS;
+      const arrival = 1 + i * pace.stepsBetweenArrivals;
       if (step < arrival) return;
       const before = state.population[i] ?? 0;
-      const growth = Math.round(before * GROWTH * rng() * 2 * Math.max(0, 1 - before / FULL_SIZE));
-      const wanted = step === arrival ? SETTLERS : before + growth;
-      build(state, i, 'houses', Math.ceil(wanted / PEOPLE_PER_HOUSE));
+      const growth = Math.round(before * pace.rate * rng() * 2 * Math.max(0, 1 - before / pace.fullSize));
+      const wanted = step === arrival ? pace.settlers : before + growth;
+      build(state, i, 'houses', Math.ceil(wanted / pace.peoplePerHouse));
       // Nobody is born or arrives without a roof to go under.
-      const population = Math.max(before, Math.min(wanted, plot.built.houses * PEOPLE_PER_HOUSE));
+      const population = Math.max(before, Math.min(wanted, plot.built.houses * pace.peoplePerHouse));
       state.population[i] = population;
-      build(state, i, 'farms', Math.ceil(population / PEOPLE_PER_FARM));
+      build(state, i, 'farms', Math.ceil(population / pace.peoplePerFarm));
     });
   };
 
