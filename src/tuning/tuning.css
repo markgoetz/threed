@@ -1,5 +1,5 @@
 .tuning {
-  top: var(--legend-top);
+  top: var(--tuning-top);
   left: var(--space-4);
   max-height: var(--tuning-max-height);
   width: var(--tuning-width);

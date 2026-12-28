@@ -25,8 +25,9 @@
   --marker-size: 18px;
   --marker-pinned-opacity: 0.5;
   --legend-top: 44px;
+  --tuning-top: 68px;
   --tuning-width: 340px;
-  --tuning-max-height: calc(100vh - 100px);
+  --tuning-max-height: calc(100vh - 116px);
   --tuning-range-width: 100px;
   --tuning-number-width: 60px;
   --tuning-changed: #ffd54a;
