@@ -47,7 +47,9 @@ if (!modeRoot) throw new Error('index.html is missing the #mode element');
 const fly = createCameraMode(camera, canvas, () => terrain, modeRoot);
 const asciiRoot = document.querySelector<HTMLElement>('#ascii');
 if (!asciiRoot) throw new Error('index.html is missing the #ascii element');
-const ascii = createAsciiView(asciiRoot, terrain.size);
+const legendRoot = document.querySelector<HTMLElement>('#legend');
+if (!legendRoot) throw new Error('index.html is missing the #legend element');
+const ascii = createAsciiView(asciiRoot, legendRoot, terrain.size);
 let world = createWorldMeshes(terrain, params.appearance);
 scene.add(world.group);
 const timelineRoot = document.querySelector<HTMLElement>('#timeline');
@@ -82,6 +84,7 @@ const help = document.querySelector('#help');
 const flyHelp = help?.textContent ?? '';
 const showView = (view: 'ascii' | '3d'): void => {
   asciiRoot.hidden = view === '3d';
+  legendRoot.hidden = asciiRoot.hidden;
   if (help) help.textContent = asciiRoot.hidden ? flyHelp : 'drag to pan · scroll to zoom · WASD move camera · M 3D';
   if (asciiRoot.hidden) return;
   document.exitPointerLock();

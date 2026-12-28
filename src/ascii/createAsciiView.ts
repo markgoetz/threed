@@ -15,12 +15,14 @@ const WHEEL_RATE = 0.0015;
 const MARGIN = 40;
 
 /**
- * A top-down glyph map of `size`×`size` Cells filling `root`: drag to pan, wheel to zoom. `show` draws a Snapshot;
+ * A top-down glyph map of `size`×`size` Cells filling `root`, with its legend in `legendRoot`:
+ * drag to pan, wheel to zoom. `show` draws a Snapshot;
  * `placeCamera` takes a position in Cells from the north-west corner and a heading in radians
  * clockwise from north. Call `resize` after `root` becomes visible or changes size.
  */
 export function createAsciiView(
   root: HTMLElement,
+  legendRoot: HTMLElement,
   size: number,
 ): {
   show: (terrain: Terrain, snapshot: Snapshot) => void;
@@ -35,7 +37,8 @@ export function createAsciiView(
   marker.textContent = '▲';
   const legend = document.createElement('ul');
   legend.className = 'ascii__legend';
-  root.append(canvas, marker, legend);
+  root.append(canvas, marker);
+  legendRoot.append(legend);
   const context = canvas.getContext('2d');
   if (!context) throw new Error('the ASCII view needs a 2D canvas');
 
