@@ -4,6 +4,8 @@ import { describeChanges } from './describeChanges';
 import { flattenParams } from './flattenParams';
 import type { Overrides } from './Overrides';
 import { PARAM_RANGES } from './PARAM_RANGES';
+import type { ParamPath } from './ParamPath';
+import { toParamPath } from './toParamPath';
 import type { TunedParams } from './TunedParams';
 
 /**
@@ -19,7 +21,7 @@ export function createTuningPanel(
 ): HTMLElement {
   const original = flattenParams(params);
   const current: Overrides = { ...overrides };
-  const rows = new Map<string, (value: number | string) => void>();
+  const rows = new Map<ParamPath, (value: number | string) => void>();
   const groups: HTMLDetailsElement[] = [];
 
   const panel = document.createElement('aside');
@@ -45,7 +47,7 @@ export function createTuningPanel(
       summary.textContent = group.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`);
       details.append(summary);
       for (const [name, value] of Object.entries(values)) {
-        const path = `${part}.${group}.${name}`;
+        const path = toParamPath(part, group, name);
         const row = createParamRow(name, value, ranges[group]?.[name], (next) => {
           if (next === value) Reflect.deleteProperty(current, path);
           else current[path] = next;
@@ -76,10 +78,9 @@ export function createTuningPanel(
   reset.textContent = 'Reset all';
   reset.addEventListener('click', () => {
     reset.blur();
-    for (const path of Object.keys(current)) {
+    for (const [path, setRow] of rows) {
       Reflect.deleteProperty(current, path);
-      const value = original[path];
-      if (value !== undefined) rows.get(path)?.(value);
+      setRow(original[path]);
     }
     refresh();
     onChange({});

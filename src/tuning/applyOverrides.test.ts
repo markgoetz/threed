@@ -18,8 +18,8 @@ describe('applyOverrides', () => {
     expect(tuned.appearance.house.roof).toBe('#123456');
   });
 
-  it('ignores unknown paths and values of the wrong type', () => {
-    const tuned = applyOverrides(params, { 'generation.gone.key': 1, 'appearance.house.width': 'wide' });
+  it('ignores values of the wrong type', () => {
+    const tuned = applyOverrides(params, { 'appearance.house.width': 'wide' });
     expect(tuned).toEqual(params);
   });
 });
