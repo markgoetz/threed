@@ -51,7 +51,7 @@
 .ascii__legend {
   position: absolute;
   top: var(--legend-top);
-  right: var(--space-4);
+  left: var(--legend-left, var(--space-4));
   margin: 0;
   padding: var(--space-4) var(--space-5);
   color: var(--hud-text);
@@ -59,6 +59,11 @@
   list-style: none;
   background: var(--hud-bg);
   border: 1px solid var(--hud-border);
+}
+
+/* The tuning panel opens in the same corner, so the legend moves alongside it. */
+.ascii:has(~ .tuning) {
+  --legend-left: var(--legend-beside-tuning);
 }
 
 .ascii__legend-symbol {
