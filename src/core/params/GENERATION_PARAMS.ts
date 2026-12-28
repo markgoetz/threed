@@ -52,6 +52,12 @@ export const GENERATION_PARAMS = {
     peoplePerHouse: 5,
     peoplePerFarm: 16,
   },
+  commerce: {
+    /** The year the Commerce Era begins. Later Settlements get their market as they are founded. */
+    startYear: 50,
+    /** A Settlement this big has outgrown one market. */
+    secondMarketAt: 400,
+  },
   layout: {
     houseReach: 30,
     farmReach: 40,

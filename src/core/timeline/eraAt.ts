@@ -1,9 +1,8 @@
 import type { Era } from './Era';
-import { ERAS } from './ERAS';
 
-/** The Era a Snapshot step falls in. */
-export function eraAt(step: number): Era {
-  const era = [...ERAS].reverse().find((candidate) => candidate.firstStep <= step) ?? ERAS[0];
-  if (!era) throw new Error('ERAS is empty');
+/** The Era of `eras` that a Snapshot step falls in. */
+export function eraAt(eras: readonly Era[], step: number): Era {
+  const era = [...eras].reverse().find((candidate) => candidate.firstStep <= step) ?? eras[0];
+  if (!era) throw new Error('there are no Eras');
   return era;
 }

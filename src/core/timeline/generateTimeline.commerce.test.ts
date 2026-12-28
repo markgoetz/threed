@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { neighbours } from '../terrain/neighbours';
 import { TERRAIN_TYPE } from '../terrain/TERRAIN_TYPE';
-import { ERAS } from './ERAS';
+import { GENERATION_PARAMS } from '../params/GENERATION_PARAMS';
+import { erasOf } from './erasOf';
 import { generateTimeline } from './generateTimeline';
 import { STRUCTURE_KIND } from './STRUCTURE_KIND';
 
 const SEEDS = ['alpha', 'bravo', 'charlie'];
-const COMMERCE = ERAS.find((era) => era.name === 'Commerce')?.firstStep ?? Infinity;
+const COMMERCE = erasOf(GENERATION_PARAMS).find((era) => era.name === 'Commerce')?.firstStep ?? Infinity;
 
 describe.each(SEEDS)('the Commerce Era for %s', (seed) => {
   const { terrain, snapshots } = generateTimeline(seed);
@@ -52,5 +53,17 @@ describe.each(SEEDS)('the Commerce Era for %s', (seed) => {
 
   it('lays no rail yet', () => {
     for (const { rail } of snapshots) expect(rail.every((v) => v === 0)).toBe(true);
+  });
+});
+
+describe('the Commerce Parameters', () => {
+  const marketsAtEnd = (startYear: number, secondMarketAt: number): number => {
+    const { snapshots } = generateTimeline('alpha', { ...GENERATION_PARAMS, commerce: { startYear, secondMarketAt } });
+    return snapshots.at(-1)?.structure.filter((kind) => kind === STRUCTURE_KIND.market).length ?? 0;
+  };
+
+  it('set how many markets a Settlement grows into', () => {
+    const { startYear } = GENERATION_PARAMS.commerce;
+    expect(marketsAtEnd(startYear, 20)).toBeGreaterThan(marketsAtEnd(startYear, 1_000_000));
   });
 });

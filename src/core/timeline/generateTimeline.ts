@@ -17,7 +17,7 @@ export function generateTimeline(seed: string, params: GenerationParams = GENERA
   const cells = terrain.size * terrain.size;
   const founding = createFounding(seed, terrain, params);
   const { settlements } = founding;
-  const commerce = createCommerce(terrain, settlements);
+  const commerce = createCommerce(terrain, settlements, params);
   const state: Snapshot = {
     year: 0,
     landCover: growForest(seed, terrain.types, terrain.size, params.forest),

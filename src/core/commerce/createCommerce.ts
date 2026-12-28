@@ -3,7 +3,8 @@ import { cellToY } from '../../lib/cellToY';
 import { neighbours } from '../terrain/neighbours';
 import type { Terrain } from '../terrain/Terrain';
 import { TERRAIN_TYPE } from '../terrain/TERRAIN_TYPE';
-import { ERAS } from '../timeline/ERAS';
+import type { GenerationParams } from '../params/GenerationParams';
+import { erasOf } from '../timeline/erasOf';
 import { LAND_COVER } from '../timeline/LAND_COVER';
 import { MATERIAL } from '../timeline/MATERIAL';
 import type { Settlement } from '../timeline/Settlement';
@@ -12,13 +13,16 @@ import { STRUCTURE_KIND } from '../timeline/STRUCTURE_KIND';
 import type { Commerce } from './Commerce';
 import { findRoute } from './findRoute';
 
-const START = ERAS.find((era) => era.name === 'Commerce')?.firstStep ?? Infinity;
-/** A Settlement this big has outgrown one market. */
-const SECOND_MARKET_AT = 400;
 const DRY: readonly number[] = [TERRAIN_TYPE.plain, TERRAIN_TYPE.shore, TERRAIN_TYPE.hill];
 
 /** Local commerce: a market in each Settlement, and roads joining markets to homes and to each other. */
-export function createCommerce(terrain: Terrain, settlements: readonly Settlement[]): Commerce {
+export function createCommerce(
+  terrain: Terrain,
+  settlements: readonly Settlement[],
+  params: GenerationParams,
+): Commerce {
+  const start = erasOf(params).find((era) => era.name === 'Commerce')?.firstStep ?? Infinity;
+  const { secondMarketAt } = params.commerce;
   const { size, types } = terrain;
   const markets: number[][] = settlements.map(() => []);
   const linked = new Set<string>();
@@ -55,13 +59,13 @@ export function createCommerce(terrain: Terrain, settlements: readonly Settlemen
   };
 
   const advance = (state: Snapshot, step: number): void => {
-    if (step < START) return;
+    if (step < start) return;
     settlements.forEach((settlement, i) => {
       const owned = markets[i] ?? [];
       const population = state.population[i] ?? 0;
       if (population === 0) return;
       if (owned.length === 0) build(state, i);
-      else if (owned.length === 1 && population >= SECOND_MARKET_AT) build(state, i);
+      else if (owned.length === 1 && population >= secondMarketAt) build(state, i);
     });
     // Join each Settlement's first market to the nearest earlier one, once, as soon as both exist.
     settlements.forEach((settlement, i) => {

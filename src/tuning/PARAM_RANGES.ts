@@ -35,6 +35,10 @@ export const PARAM_RANGES: ParamRanges = {
       peoplePerHouse: [1, 20, 1],
       peoplePerFarm: [1, 60, 1],
     },
+    commerce: {
+      startYear: [5, 500, 5],
+      secondMarketAt: [20, 6000, 10],
+    },
     layout: {
       houseReach: [5, 80, 1],
       farmReach: [5, 80, 1],
