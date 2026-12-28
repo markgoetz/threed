@@ -25,9 +25,17 @@
   border-radius: var(--hud-radius);
 }
 
-.hud-top-left {
-  top: var(--hud-below-label);
-  left: var(--space-4);
+/* Panels side by side in one corner. */
+.hud-row {
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* The row places these, so they drop the fixed position of a lone panel. */
+.hud-row__item {
+  position: static;
 }
 
 .hud-top-right {
