@@ -11,6 +11,7 @@ import type { Settlement } from '../timeline/Settlement';
 import type { Snapshot } from '../timeline/Snapshot';
 import { STRUCTURE_KIND } from '../timeline/STRUCTURE_KIND';
 import type { Commerce } from './Commerce';
+import { findRoadRoute } from './findRoadRoute';
 import { findRoute } from './findRoute';
 
 const DRY: readonly number[] = [TERRAIN_TYPE.plain, TERRAIN_TYPE.shore, TERRAIN_TYPE.hill];
@@ -22,7 +23,7 @@ export function createCommerce(
   params: GenerationParams,
 ): Commerce {
   const start = erasOf(params).find((era) => era.name === 'Commerce')?.firstStep ?? Infinity;
-  const { secondMarketAt } = params.commerce;
+  const { secondMarketAt, terrainFollowing } = params.commerce;
   const { size, types } = terrain;
   const markets: number[][] = settlements.map(() => []);
   const linked = new Set<string>();
@@ -31,7 +32,8 @@ export function createCommerce(
   /** Lays road from `from` to just beside `target`, going round Structures and over no water. */
   const connect = (state: Snapshot, from: number, target: number): void => {
     const beside = new Set(neighbours(target, size));
-    const route = findRoute(size, from, (cell) => beside.has(cell), (cell) => dry(cell) && !state.structure[cell]);
+    const open = (cell: number): boolean => dry(cell) && !state.structure[cell];
+    const route = findRoadRoute(terrain, from, (cell) => beside.has(cell), open, terrainFollowing);
     for (const cell of route ?? []) state.road[cell] = 1;
   };
 

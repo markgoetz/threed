@@ -38,6 +38,7 @@ export const PARAM_RANGES: ParamRanges = {
     commerce: {
       startYear: [5, 500, 5],
       secondMarketAt: [20, 6000, 10],
+      terrainFollowing: [0, 1, 0.05],
     },
     layout: {
       houseReach: [5, 80, 1],

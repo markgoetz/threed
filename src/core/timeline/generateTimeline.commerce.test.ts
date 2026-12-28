@@ -58,7 +58,7 @@ describe.each(SEEDS)('the Commerce Era for %s', (seed) => {
 
 describe('the Commerce Parameters', () => {
   const marketsAtEnd = (startYear: number, secondMarketAt: number): number => {
-    const { snapshots } = generateTimeline('alpha', { ...GENERATION_PARAMS, commerce: { startYear, secondMarketAt } });
+    const { snapshots } = generateTimeline('alpha', { ...GENERATION_PARAMS, commerce: { ...GENERATION_PARAMS.commerce, startYear, secondMarketAt } });
     return snapshots.at(-1)?.structure.filter((kind) => kind === STRUCTURE_KIND.market).length ?? 0;
   };
 
